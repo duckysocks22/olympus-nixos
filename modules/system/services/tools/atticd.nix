@@ -24,6 +24,7 @@
 
       services.atticd = {
         enable = true;
+        user = "atticd";
         environmentFile = "${config.sops.secrets."attic/server-token".path}";
         package = pkgs-unstable.attic-server;
 
@@ -53,10 +54,25 @@
         };
       };
 
-      services.postgresql.enable = true;
+      systemd.services.atticd = {
+        after = [ "attic-db-setup.service" ];
+        requires = [ "attic-db-setup.service" ];
+        serviceConfig = {
+          DynamicUser = lib.mkForce false;
+          ReadWritePaths = [ "/media/hdd1/cache" ];
+          ProtectHome = lib.mkForce false;
+          ProtectSystem = lib.mkForce "full";
+        };
+      };
 
-      systemd.services.postgresql.after = [ "media-hdd1.mount" ];
-      systemd.services.postgresql.requires = [ "media-hdd1.mount" ];
+      users.users.atticd = {
+        isSystemUser = true;
+        group = "atticd";
+        extraGroups = [ "sql" ];
+      };
+
+      users.groups.atticd = { };
+
       systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/media/hdd1/cache/attic-db" ];
 
       systemd.services.attic-db-setup = {
@@ -66,7 +82,7 @@
         before = [ "atticd.service" ];
         serviceConfig = {
           Type = "oneshot";
-          RemainAfterExit = true;
+          RemainAfterExit = lib.mkForce false;
           User = "postgres";
           ExecStartPre = "+${pkgs.coreutils}/bin/install -d -m 0700 -o postgres -g postgres /media/hdd1/cache/attic-db";
         };
@@ -86,14 +102,26 @@
         '';
       };
 
-      systemd.services.atticd = {
-        after = [ "attic-db-setup.service" ];
-        requires = [ "attic-db-setup.service" ];
+      systemd.services.attic-watch-store = {
+        description = "Push new nix-store paths to the attic cache";
+        wantedBy = [ "multi-user.target" ];
+        wants = [ "network-online.target" ];
+        after = [ "atticd.service" "network-online.target" ];
+        path = [ pkgs-unstable.attic-client ];
         serviceConfig = {
-          ReadWritePaths = [ "/media/hdd1/cache" ];
-          ProtectHome = lib.mkForce false;
-          ProtectSystem = lib.mkForce "full";
+          Restart = "always";
+          RestartSec = "15s";
+          RuntimeDirectory = "attic-watch";
+          LoadCredential = "attic-config:${config.sops.secrets."attic/client-config".path}";
         };
+
+        script = ''
+          set -eu
+          export XDG_CONFIG_HOME="$RUNTIME_DIRECTORY"
+          mkdir -p "$XDG_CONFIG_HOME/attic"
+          ln -sf "$CREDENTIALS_DIRECTORY/attic-config" "$XDG_CONFIG_HOME/attic/config.toml"
+          exec attic watch-store main
+        '';
       };
     };
 }

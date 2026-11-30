@@ -6,6 +6,7 @@
     import-tree.url = "github:vic/import-tree";
     preservation.url = "github:nix-community/preservation";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    garnix.url = "github:OSSystems/garnix-ci";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";

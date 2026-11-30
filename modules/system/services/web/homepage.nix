@@ -137,6 +137,13 @@
               }
 
               {
+                "Olympus CI" = {
+                  description = "Self Hosted NixOS Garnix instance"; 
+                  icon = "nixos.png";
+                };
+              }
+
+              {
                 "Nix Cache" = {
                   description = "Self Hosted NixOS binary cache";
                   icon = "nixos.png";

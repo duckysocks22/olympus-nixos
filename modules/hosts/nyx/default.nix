@@ -12,6 +12,8 @@
         localSystem = "x86_64-linux";
         config.allowUnfree = true;
       };
+      flakeInputs = inputs.garnix.inputs;
+      flakePackages = inputs.garnix.packages.x86_64-linux;
     };
 
     modules = [
@@ -41,6 +43,9 @@
       self.nixosModules.printing
       self.nixosModules.olympus-canon
 
+      # Virtualisation
+      self.nixosModules.podman
+
       # Software
       self.nixosModules.appimage-run
       self.nixosModules.syncthing
@@ -55,6 +60,7 @@
       # (Services): Files
       self.nixosModules.copyparty
       self.nixosModules.samba
+      self.nixosModules.postgresql
 
       # (Services): Media
       self.nixosModules.jellyfin
@@ -66,6 +72,7 @@
 
       # (Services): Automation
       self.nixosModules.home-assistant
+      self.nixosModules.garnix
 
       # (Services): Game Servers
       self.nixosModules.game-servers

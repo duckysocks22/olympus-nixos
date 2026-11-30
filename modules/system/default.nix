@@ -169,7 +169,7 @@
           ];
 
           trusted-public-keys = [
-            "main:8CPTNnHIH/5Bte4K50QWVlPi2nZR2Q6H1BY75cgst80="
+            "main:oXy9TzjaOc2buv1e2bUSaOLqwUAJGgHIHcW77Le0SVg="
           ];
         };
       };

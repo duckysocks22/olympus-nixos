@@ -173,6 +173,23 @@
         '';
 
         # olympus.moe
+        virtualHosts."https://ci.olympus.moe".extraConfig = ''
+          handle /api* {
+            reverse_proxy 127.0.0.1:8321 {
+              flush_interval -1
+            }
+          }
+          handle /_next/static/* {
+            root * ${inputs.garnix.packages.x86_64-linux.frontend_default}/public
+            file_server
+          }
+          handle {
+            reverse_proxy 127.0.0.1:3000
+          }
+
+          import bunny
+        '';
+
         virtualHosts."https://rss.olympus.moe".extraConfig = ''
           import mtls
           reverse_proxy 127.0.0.1:8082
