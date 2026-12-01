@@ -106,7 +106,10 @@
         description = "Push new nix-store paths to the attic cache";
         wantedBy = [ "multi-user.target" ];
         wants = [ "network-online.target" ];
-        after = [ "atticd.service" "network-online.target" ];
+        after = [
+          "atticd.service"
+          "network-online.target"
+        ];
         path = [ pkgs-unstable.attic-client ];
         serviceConfig = {
           Restart = "always";

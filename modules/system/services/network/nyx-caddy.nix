@@ -284,6 +284,13 @@
           import bunny
         '';
 
+        virtualHosts."explo.olympus.moe".extraConfig = ''
+          reverse_proxy 127.0.0.1:7288
+          import mtls
+
+          import bunny
+        '';
+
         virtualHosts."netbird.olympus.moe".extraConfig = ''
           handle /api/* {
             reverse_proxy 127.0.0.1:8011

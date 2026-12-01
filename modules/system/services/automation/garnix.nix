@@ -29,7 +29,10 @@
           webUrl = "https://dawn.wine";
           apiUrl = "https://dawn.wine/api/v1";
           oauthClientId = "af6672ff-69a3-4b81-a78a-1791829ecf4b";
-          admins = [ "foxtrottt" "duckysocks22" ];
+          admins = [
+            "foxtrottt"
+            "duckysocks22"
+          ];
           oauthClientSecretFile = config.sops.secrets."garnix/client-secret".path;
         };
 
@@ -92,9 +95,11 @@
         };
       };
 
-
       garnix.actionRunner.authorizedKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhrPKe6gA8vFbkLkQNNBxBijgHtMETVIQ/d3rjNqZR/ garnix-action-runner";
-      garnix.fluent-bit.opensearch = { port = 9200; tls = false; };
+      garnix.fluent-bit.opensearch = {
+        port = 9200;
+        tls = false;
+      };
 
       systemd.services.garnixServer.environment."GARNIX_NIX_EVALK_POOL_SIZE" = "4";
 
@@ -116,15 +121,27 @@
 
       systemd.services.garnixServer = {
         partOf = [ "postgresql.service" ];
-        requires = [ "garnix-db-password.service" "postgresql.service" ];
-        after = [ "garnix-db-password.service" "postgresql.service" ];
+        requires = [
+          "garnix-db-password.service"
+          "postgresql.service"
+        ];
+        after = [
+          "garnix-db-password.service"
+          "postgresql.service"
+        ];
       };
 
       systemd.services.garnix-db-password = {
         description = "Set the garnix PostgreSQL role password";
-        after = [ "postgresql.service" "postgresql-setup.service" ];
+        after = [
+          "postgresql.service"
+          "postgresql-setup.service"
+        ];
         before = [ "garnixServer.service" ];
-        requires = [ "postgresql.service" "postgresql-setup.service" ];
+        requires = [
+          "postgresql.service"
+          "postgresql-setup.service"
+        ];
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
           Type = "oneshot";

@@ -138,7 +138,7 @@
 
               {
                 "Olympus CI" = {
-                  description = "Self Hosted NixOS Garnix instance"; 
+                  description = "Self Hosted NixOS Garnix instance";
                   icon = "nixos.png";
                 };
               }
