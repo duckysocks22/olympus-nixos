@@ -74,6 +74,8 @@
       systemd.services.garnixServer.environment."GARNIX_ALLOWED_LOGINS" =
         "dawn.wine:foxtrottt,github:duckysocks22"; # Seperate with commas
 
+      services.garnixServer.evalMemory.defaultGigabytes = 64;
+
       services.postgresql.ensureDatabases = [ "garnix" ];
       services.postgresql.ensureUsers = [
         {
@@ -104,7 +106,7 @@
 
         serviceConfig = {
           MemoryHigh = "8G";
-          MemoryMax = "12G";
+          MemoryMax = "16G";
         };
       };
 
