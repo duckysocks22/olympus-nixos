@@ -7,4 +7,8 @@ builds:
     include:
       - nixosConfigurations.*
       - homeConfigurations.*
+  - branch: ci/flake-update
+    include:
+      - nixosConfigurations.*
+      - homeConfigurations.*
 cancelSuperseded: true

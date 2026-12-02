@@ -75,6 +75,7 @@
       # (Services): Automation
       self.nixosModules.home-assistant
       self.nixosModules.garnix
+      self.nixosModules.forgejo-dawnwine-runner
 
       # (Services): Game Servers
       self.nixosModules.game-servers
@@ -96,6 +97,11 @@
       # Host-specific configuration
       ({ lib, ... }: {
         networking.hostName = "nyx-nixos";
+
+        # BunnyCDN rate-limits git fetches per IP (429); talk to the origin directly
+        networking.hosts = {
+          "38.45.81.145" = [ "dawn.wine" ];
+        };
 
         systemd.sleep.settings.Sleep = lib.mkForce {
           AllowSuspend = false;

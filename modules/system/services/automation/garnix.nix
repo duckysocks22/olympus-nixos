@@ -69,7 +69,7 @@
         tls = false;
       };
 
-      systemd.services.garnixServer.environment."GARNIX_NIX_EVALK_POOL_SIZE" = "4";
+      systemd.services.garnixServer.environment."GARNIX_NIX_EVAL_POOL_SIZE" = "2";
       systemd.services.garnixServer.environment."GARNIX_BUILD_TIMEOUT_MINUTES" = "180";
       systemd.services.garnixServer.environment."GARNIX_ALLOWED_LOGINS" =
         "dawn.wine:foxtrottt,github:duckysocks22"; # Seperate with commas
@@ -96,10 +96,16 @@
           "garnix-db-password.service"
           "postgresql.service"
         ];
+
         after = [
           "garnix-db-password.service"
           "postgresql.service"
         ];
+
+        serviceConfig = {
+          MemoryHigh = "8G";
+          MemoryMax = "12G";
+        };
       };
 
       systemd.services.garnix-db-password = {

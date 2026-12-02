@@ -10,7 +10,10 @@ _: {
       programs.statix.priority = 2;
       programs.shellcheck.enable = true;
       programs.yamlfmt.enable = true;
-      programs.yamlfmt.includes = [ "garnix.yaml" ];
+      programs.yamlfmt.includes = [
+        "garnix.yaml"
+        ".forgejo/workflows/flake-update.yaml"
+      ];
       settings.formatter.shellcheck.includes = [ ".githooks/*" ];
       settings.on-unmatched = "warn";
       flakeFormatter = true;
