@@ -8,7 +8,6 @@
       ...
     }:
     let
-      dummySecret = name: contents: pkgs.writeText "garnix-${name}" contents;
       serverShared = ../../../../secrets/server-shared.yaml;
     in
     {
@@ -22,6 +21,7 @@
         hostname = "ci.olympus.moe";
         url = "https://ci.olympus.moe";
         adminGithubLogin = "duckysocks22";
+        githubAppName = "olympus-ci-app";
         maxConcurrentBuilds = 2;
 
         forges."dawn.wine" = {
@@ -30,7 +30,6 @@
           apiUrl = "https://dawn.wine/api/v1";
           oauthClientId = "af6672ff-69a3-4b81-a78a-1791829ecf4b";
           admins = [
-            "foxtrottt"
             "duckysocks22"
           ];
           oauthClientSecretFile = config.sops.secrets."garnix/client-secret".path;
@@ -56,42 +55,12 @@
           repoSecretsKeyPath = config.sops.secrets."garnix/repo/secret".path;
           repoSecretsPubKeyPath = config.sops.secrets."garnix/repo/pub".path;
           actionRunnerSshPath = config.sops.secrets."garnix/ssh/secret".path;
-          githubAccessTokenPath = config.sops.secrets."garnix/github-access-token".path;
-
-          # The following secrets are unused but required for garnix to run, set to random valid values.
-          githubWebhookSecretPath = "${dummySecret "webhook" "3b1271a510952a8cde6f5f45f11f929ad6b634a70218881d6982c4dc9e11d128"}";
-          githubClientSecretPath = "${dummySecret "clientSecret" "71fdbdfdb0e722cda09dcb9b14235488bc5f3baab900f7087a0f56904a5e79c2"}";
-          githubClientIdPath = "${dummySecret "clientId" "7e681ad07ee36f4ae9a30f7e14353652"}";
-          githubAppIdPath = "${dummySecret "appId" "1"}";
-          githubAppPkPath = "${dummySecret "appPk" ''
-            -----BEGIN RSA PRIVATE KEY-----
-            MIIEowIBAAKCAQEAkXPuthBBGI52vwL9+MWlncpBYw3hJ/eAh/ZBpSHYr8MCQR1Z
-            aS+uUXA9SI5Z+8oaaV+VM8YFI+0VI4xH3Aws1+VQ0cOMLa1xO48E3WaPw7tCiZLO
-            2D3joP9WPvtm/Gcfdy+UHLBRtBDRr+4GBzQT4WBMKsQKda8PR7TBi+piXuD+1bav
-            kLiZLIl4yXkQCnSxzRn2JcM0Gw60lh9MKsO9KyjK7R+f7x25DplXLK5fxflg+7Be
-            8m0FiytXJKM2p/9vfWIY5zrEzZ/I83YqZOJ6BsRiyroO+PBJvc5XwPsU3njGTwN8
-            q5ZB/QACC7HbO58E8lEkqj47qESyKe6Iygiu1wIDAQABAoIBACTe84MZabb03isb
-            cg/u4kW2cI7QhOPhvKY6iXd3tfsP/vFMpE6itJiWUCKlWzAVkk5l2WePadwqjDI/
-            rDOerntn+O3DmTQ3BD4pyfzps8XVIU/IdECip6I3N8Ctb/TJm1NWL0B6faucm9ry
-            Bnsq+2MlSwmIOnKMlt4BdxKlrpwIIRxO3S7Bt1j/sVBsyb+9imTpH0239uhnBpIC
-            YPP4q+Qr4j6KdighiPWAP4dmq1NQL3Vth5kj2IhpNdTCbd6Ku3Prmhn7Ya7NvRot
-            q2RdZJ+qj9IRB6pJFr1l3CngGY38MrV31V/0NIwz+4ddg80PGgbWkVliubTbwFaf
-            7WNcmgECgYEAwV3nsiaJstsFwi4eO4/887xD4lr25kmrwjbcD4D8Z2Kb/FC7KXfq
-            wQ8uvf6xVtSs6zp1jYESB54bv9ND1KexXYKyrPL+WjV2p0lxoLLWw0+DJ28Qi9Yb
-            hrLFeHw6L6MURWiaDr985YwN4qM9tszY09Zvppir4byOaBBmfcxVGwECgYEAwJD5
-            DPQZ0VW8clsYWafURm8Ww3rNdygBR/DyKuP4nf7LnDr2QgCMvmlS0iOVeJnXWbMp
-            NFy7A6eJYo5IZbsTYATW3rdEoodH2CVn87KehXc9ip2OVXUDrwygxYH8vWGkoK4I
-            +6XWcd6jgccVXt9fr4u29YJiZSU2tc6i9p10AdcCgYAMZSGaCOBgx6tp1Bz6AnPb
-            h+DuHJihEG3jKDMZB1KmqeqH1QD6WoaA06FSaoYho8Zl2bx5UqG+PUNYG4nIkutK
-            rDsZ3QWy8KRnesy+2Vfs8ybcG0F7RUFEdCc2Xvg334NII7lkYp/18vFc6svk8OKh
-            SaikjDrQYI7cWtjHDZcTAQKBgExDXg8OQYdRQC+9+hfPytcWOdqzMNpHArLeLtpj
-            rNvNxA+cnlinZRYoGj/VDeZUbyA8P05Yh0w8NsHMfcmkXFkDsaFEza7cisyEi/XM
-            wNE01y+llHAtxoa2JpnyEAlkuVFVe4NGO3afaPwFv2Xyay/X0l7LA3LxWQiJzKqE
-            0yPDAoGBAJaMJjFwyWy5IZP0To1+A8IQvBVf+aH3jhwY4HOOaVQoFIFspxq9Giws
-            P4J/BV3Dxiq0wns6TtllkzyCGB/+VrrSTveMbyK+Y3EUdb8ypSt81UzVjuTZ5B9w
-            5K77lNfKwNIqIHwufbu0+fJcTZhVnYe6eltgINsMDKTbJnyfmLEq
-            -----END RSA PRIVATE KEY-----
-          ''}";
+          githubAccessTokenPath = config.sops.secrets."garnix/github/access-token".path;
+          githubWebhookSecretPath = config.sops.secrets."garnix/github/webhook-secret".path;
+          githubClientSecretPath = config.sops.secrets."garnix/github/client-secret".path;
+          githubClientIdPath = config.sops.secrets."garnix/github/client-id".path;
+          githubAppIdPath = config.sops.secrets."garnix/github/app-id".path;
+          githubAppPkPath = config.sops.secrets."garnix/github/app-pk".path;
         };
       };
 
@@ -103,6 +72,7 @@
 
       systemd.services.garnixServer.environment."GARNIX_NIX_EVALK_POOL_SIZE" = "4";
       systemd.services.garnixServer.environment."GARNIX_BUILD_TIMEOUT_MINUTES" = "180";
+      systemd.services.garnixServer.environment."GARNIX_ALLOWED_LOGINS" = "dawn.wine:foxtrottt,github:duckysocks22"; # Seperate with commas
 
       services.postgresql.ensureDatabases = [ "garnix" ];
       services.postgresql.ensureUsers = [
@@ -210,7 +180,42 @@
           sopsFile = serverShared;
         };
 
-        "garnix/github-access-token" = {
+        "garnix/github/access-token" = {
+          mode = "400";
+          owner = config.users.users.garnix.name;
+          group = config.users.users.garnix.group;
+          sopsFile = serverShared;
+        };
+
+        "garnix/github/client-id" = {
+          mode = "400";
+          owner = config.users.users.garnix.name;
+          group = config.users.users.garnix.group;
+          sopsFile = serverShared;
+        };
+
+        "garnix/github/client-secret" = {
+          mode = "400";
+          owner = config.users.users.garnix.name;
+          group = config.users.users.garnix.group;
+          sopsFile = serverShared;
+        };
+
+        "garnix/github/app-id" = {
+          mode = "400";
+          owner = config.users.users.garnix.name;
+          group = config.users.users.garnix.group;
+          sopsFile = serverShared;
+        };
+
+        "garnix/github/app-pk" = {
+          mode = "400";
+          owner = config.users.users.garnix.name;
+          group = config.users.users.garnix.group;
+          sopsFile = serverShared;
+        };
+
+        "garnix/github/webhook-secret" = {
           mode = "400";
           owner = config.users.users.garnix.name;
           group = config.users.users.garnix.group;

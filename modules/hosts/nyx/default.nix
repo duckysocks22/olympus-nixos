@@ -13,7 +13,9 @@
         config.allowUnfree = true;
       };
       flakeInputs = inputs.garnix.inputs;
-      flakePackages = inputs.garnix.packages.x86_64-linux;
+      flakePackages = inputs.garnix.packages.x86_64-linux // {
+        backend_garnix = self.packages.x86_64-linux.garnix-server;
+      };
     };
 
     modules = [

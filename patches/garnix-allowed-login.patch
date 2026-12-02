@@ -1,0 +1,32 @@
+--- a/src/Garnix/API/Auth.hs
++++ b/src/Garnix/API/Auth.hs
+@@ -328,6 +328,7 @@ loginCallback slug code state cookies session = do
+         -- registered it, before it creates any account.
+         completes <- loginThrough slug cookies
+         (identity, email', credentials) <- callbackHelper slug code
++        checkLoginAllowed identity
+         -- Encrypting runs age, outside the transaction of an activation.
+         encrypted <- traverse encryptSecret credentials <?> "encrypting the forge credentials"
+         activatingRegistration slug completes $ do
+@@ -343,6 +344,21 @@ loginCallback slug code state cookies session = do
+             Nothing -> throw Unauthorized
+             Just applyCookies -> (user ^. id,) . applyCookies <$> loginResult user emailAlreadyUsed
+ 
++-- | Logins outside 'GARNIX_ALLOWED_LOGINS' cannot sign in. Comma separated;
++-- each entry is @<forge>:<login>@ or bare @<login>@ (any forge). Unset or
++-- empty keeps every login allowed.
++checkLoginAllowed :: ForgeIdentity -> M ()
++checkLoginAllowed identity = do
++  allowed <- liftIO (lookupEnv "GARNIX_ALLOWED_LOGINS")
++  let entries = maybe [] (filter (not . T.null) . map T.strip . T.splitOn "," . T.pack) allowed
++      ForgeLogin forge' login' = identityForgeLogin identity
++      matches entry = case T.splitOn ":" entry of
++        [l] -> login' == GhLogin l
++        [s, l] -> login' == GhLogin l && forge' == ForgeSlug s
++        _ -> False
++  when (not (null entries) && not (any matches entries)) $
++    throw $ ForbiddenWithMessage {message = "Read/Write usage of this garnix instance is limited to a list of logins, read access is available anonymously."}
++
+ loginResult :: User -> DB.EmailAlreadyUsed -> M LoginResult
+ loginResult user emailAlreadyUsed = do
+   main <- maybe (throw $ OtherError "an account without identities") pure $ mainIdentity user

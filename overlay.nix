@@ -23,6 +23,7 @@
         vm-test
         xlm
         nexus-launcher
+        garnix-server
         ;
     };
 }
