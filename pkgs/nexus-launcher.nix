@@ -9,18 +9,18 @@
     }:
     let
       pkgs = inputs.nixpkgs-unstable.legacyPackages.${system};
-      pname = "xodus-nexus";
-      version = "0.5.0";
+      pname = "nexus-launcher";
+      version = "0.5.1";
 
       src = pkgs.fetchurl {
-        url = "https://github.com/domsvoboda/xodus-nexus/releases/download/v${version}/Xodus-Nexus-${version}-x86_64.AppImage";
-        hash = "sha256-migpStsgNF3MVnPmCFtEgk1fzhBQYOgihnzp03WmM/8=";
+        url = "https://github.com/domsvoboda/nexus-launcher/releases/download/v${version}/Nexus-Launcher-${version}-x86_64.AppImage";
+        hash = "sha256-gsod5hcMZ6hSUT/DI8LMvNuBRiyrP8o/YUkEWUiMA8I=";
       };
 
       appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
     in
     {
-      packages.xodus-nexus = pkgs.appimageTools.wrapType2 {
+      packages.nexus-launcher = pkgs.appimageTools.wrapType2 {
         inherit pname version src;
 
         # the launcher downloads and execs its own backend and Wine runtime at runtime
@@ -53,14 +53,14 @@
           EOF
           chmod 755 $out/bin/${pname}
 
-          install -Dm444 ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
-          install -Dm444 /dev/stdin $out/share/applications/${pname}.desktop <<EOF
+          install -Dm444 ${appimageContents}/xodus-nexus.png $out/share/icons/hicolor/512x512/apps/xodus-nexus.png
+          install -Dm444 /dev/stdin $out/share/applications/xodus-nexus.desktop <<EOF
           [Desktop Entry]
           Type=Application
-          Name=Xodus Nexus
+          Name=Nexus Launcher
           Comment=Xbox-inspired Microsoft Store game launcher
-          Exec=$out/bin/${pname}
-          Icon=${pname}
+          Exec=$out/bin/xodus-nexus
+          Icon=xodus-nexus
           Categories=Game;
           Terminal=false
           EOF
@@ -68,8 +68,8 @@
 
         meta = {
           description = "Xbox-inspired Microsoft Store game launcher for Linux";
-          homepage = "https://github.com/domsvoboda/xodus-nexus";
-          downloadPage = "https://github.com/domsvoboda/xodus-nexus/releases/tag/v${version}";
+          homepage = "https://github.com/domsvoboda/nexus-launcher";
+          downloadPage = "https://github.com/domsvoboda/nexus-launcher/releases/tag/v${version}";
           license = lib.licenses.mit;
           sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
           mainProgram = pname;

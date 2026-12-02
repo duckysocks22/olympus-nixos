@@ -22,7 +22,7 @@
         steamos-plymouth
         vm-test
         xlm
-        xodus-nexus
+        nexus-launcher
         ;
     };
 }

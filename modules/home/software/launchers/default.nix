@@ -23,7 +23,7 @@
           prismlauncher
           r2modman
           xivlauncher
-          xodus-nexus
+          nexus-launcher
           (config.lib.functions.wrapNoHardened heroic "heroic" {
             execPrefix = [ "${gamemoderun}/bin/gamemoderun" ];
           })
