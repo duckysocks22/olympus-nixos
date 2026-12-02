@@ -1,11 +1,9 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.nixcord =
     {
       inputs,
       config,
       pkgs,
-      lib,
       ...
     }:
     {

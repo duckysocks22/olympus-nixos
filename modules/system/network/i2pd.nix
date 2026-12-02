@@ -1,19 +1,13 @@
-{ inputs, self, ... }:
-{
-  flake.nixosModules.i2pd =
-    {
-      config,
-      ...
-    }:
-    {
-      services.i2pd = {
-        enable = true;
+_: {
+  flake.nixosModules.i2pd = _: {
+    services.i2pd = {
+      enable = true;
 
-        proto = {
-          sam.enable = true;
-          socksProxy.enable = true;
-          httpProxy.enable = true;
-        };
+      proto = {
+        sam.enable = true;
+        socksProxy.enable = true;
+        httpProxy.enable = true;
       };
     };
+  };
 }

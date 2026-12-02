@@ -1,8 +1,6 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.jovianPlymouth =
     {
-      inputs,
       pkgs,
       lib,
       ...

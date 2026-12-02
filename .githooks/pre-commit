@@ -3,7 +3,7 @@ set -eu
 staged=$(mktemp)
 trap 'rm -f "$staged"' EXIT
 git diff --cached --name-only --diff-filter=ACMR -z > "$staged"
-treefmt
+nix fmt
 if [ -s "$staged" ]; then
   git add --pathspec-from-file="$staged" --pathspec-file-nul
 fi

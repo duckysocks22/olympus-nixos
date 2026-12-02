@@ -1,7 +1,6 @@
 {
   inputs,
   self,
-  lib,
   ...
 }:
 {
@@ -65,7 +64,7 @@
       self.nixosModules.appimage-run
 
       # Host-specific configuration
-      ({ lib, ... }: {
+      (_: {
         networking.hostName = "athena-nixos";
 
         system.stateVersion = "26.05";

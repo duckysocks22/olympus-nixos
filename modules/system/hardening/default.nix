@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.systemHarden =
     {
       config,

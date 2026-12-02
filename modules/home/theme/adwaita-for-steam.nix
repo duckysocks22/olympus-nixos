@@ -1,9 +1,7 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.adwaita-for-steam =
     {
       pkgs,
-      lib,
       ...
     }:
     let

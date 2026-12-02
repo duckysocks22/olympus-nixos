@@ -1,14 +1,10 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.syncthing =
     {
       config,
       ...
     }:
     let
-      address = {
-        "nyx-nixos" = "192.168.10.253";
-      };
 
       hostSecrets = ../../../secrets/${config.networking.hostName}.yaml;
     in

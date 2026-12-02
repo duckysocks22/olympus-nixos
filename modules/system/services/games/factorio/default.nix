@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.factorio =
     {
       config,
@@ -37,7 +36,7 @@
       };
 
       config = mkMerge [
-        (mkIf (cfg.ofsm.enable) {
+        (mkIf cfg.ofsm.enable {
           systemd.services.ofsm = util.functions.mkSimpleService {
             description = "Open Factorio Server Manager";
 

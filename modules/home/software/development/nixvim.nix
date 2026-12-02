@@ -1,11 +1,8 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.nixvim =
     {
       inputs,
-      config,
       pkgs,
-      lib,
       ...
     }:
     {

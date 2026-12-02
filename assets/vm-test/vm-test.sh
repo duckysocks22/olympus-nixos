@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 STATE_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/olympus-vm"
 SSH_KEY="${OLYMPUS_VM_SSH_KEY:-$HOME/.ssh/id_ed25519}"
 DEFAULT_HOSTS="athena-nixos circe-nixos dionysus-nixos ariadne-nixos"

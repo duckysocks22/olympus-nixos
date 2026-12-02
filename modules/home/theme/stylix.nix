@@ -1,10 +1,9 @@
-{ inputs, self, ... }:
+{ inputs, ... }:
 {
   flake.homeModules.stylix =
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     let
@@ -24,13 +23,13 @@
             fg = h.base05;
             fg2 = h.base06;
             fgBright = h.base07;
-            red = h.red;
-            orange = h.orange;
-            yellow = h.yellow;
-            green = h.green;
-            cyan = h.cyan;
-            blue = h.blue;
-            magenta = h.magenta;
+            inherit (h) red;
+            inherit (h) orange;
+            inherit (h) yellow;
+            inherit (h) green;
+            inherit (h) cyan;
+            inherit (h) blue;
+            inherit (h) magenta;
             pink = h.brown;
           };
           colors = {

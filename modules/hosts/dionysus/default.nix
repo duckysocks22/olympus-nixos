@@ -1,7 +1,6 @@
 {
   inputs,
   self,
-  lib,
   ...
 }:
 {
@@ -49,7 +48,7 @@
       self.nixosModules.appimage-run
 
       # Host-specific configuration
-      ({ lib, ... }: {
+      (_: {
         networking.hostName = "dionysus-nixos";
 
         boot.kernelParams = [

@@ -3,8 +3,6 @@
 {
   perSystem =
     {
-      self',
-      pkgs,
       system,
       ...
     }:

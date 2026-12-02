@@ -1,13 +1,8 @@
-{ inputs, self, ... }:
-{
-  flake.nixosModules.thrustmaster =
-    {
-      ...
-    }:
-    {
-      boot.kernelModules = [
-        "hid-tmff-new"
-        "hid-tminit-new"
-      ];
-    };
+_: {
+  flake.nixosModules.thrustmaster = _: {
+    boot.kernelModules = [
+      "hid-tmff-new"
+      "hid-tminit-new"
+    ];
+  };
 }

@@ -1,13 +1,8 @@
-{
-  inputs,
-  ...
-}:
-{
+_: {
   flake.nixosModules.athenaHardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

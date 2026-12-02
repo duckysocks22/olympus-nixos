@@ -1,9 +1,6 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.launchers =
     {
-      inputs,
-      osConfig,
       config,
       pkgs,
       lib,

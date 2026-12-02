@@ -1,9 +1,6 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.dnscrypt-proxy =
     {
-      lib,
-      config,
       pkgs,
       ...
     }:
@@ -33,7 +30,7 @@
           };
 
           ipv6_servers = hasIPv6Internet;
-          block_ipv6 = !(hasIPv6Internet);
+          block_ipv6 = !hasIPv6Internet;
           require_dnssec = false;
           require_nolog = false;
           require_nofilter = false;

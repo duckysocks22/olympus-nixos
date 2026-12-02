@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.ntnh =
     {
       config,
@@ -25,7 +24,7 @@
       };
 
       config = mkMerge [
-        (mkIf (cfg.enable) {
+        (mkIf cfg.enable {
           systemd.services.mc-ntnh = util.functions.mkSimpleService {
             description = "Minecraft Nuclear Tech New Horizons Server";
             ExecStart = pkgs.writeShellScript "start.sh" ''

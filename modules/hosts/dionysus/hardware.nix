@@ -1,10 +1,8 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.dionysusHardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

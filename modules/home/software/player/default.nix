@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.player =
     {
       pkgs,

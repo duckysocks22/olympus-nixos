@@ -1,13 +1,8 @@
-{ inputs, ... }:
-{
-  flake.nixosModules.localsend =
-    {
-      ...
-    }:
-    {
-      programs.localsend = {
-        enable = true;
-        openFirewall = true;
-      };
+_: {
+  flake.nixosModules.localsend = _: {
+    programs.localsend = {
+      enable = true;
+      openFirewall = true;
     };
+  };
 }

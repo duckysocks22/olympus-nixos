@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+_: {
 
   perSystem =
     { pkgs, lib, ... }:
@@ -14,7 +14,7 @@
         libglvnd
         pkgsi686Linux
         ;
-      qt6 = pkgs.qt6;
+      inherit (pkgs) qt6;
       qtLibs = [
         qt6.qtbase
         qt6.qtdeclarative

@@ -1,9 +1,8 @@
-{ ... }:
-{
+_: {
   perSystem =
     { pkgs, ... }:
     {
-      packages.assets = pkgs.stdenv.mkDerivation (finalAttrs: {
+      packages.assets = pkgs.stdenv.mkDerivation (_finalAttrs: {
         pname = "assets";
         version = "1.0";
         src = ../assets;

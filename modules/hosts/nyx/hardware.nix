@@ -1,10 +1,8 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.nyxHardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

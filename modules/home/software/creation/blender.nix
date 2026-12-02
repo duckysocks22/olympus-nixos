@@ -1,17 +1,14 @@
-{ inputs, ... }:
-{
+_: {
   flake.homeModules.blender =
     {
       pkgs,
       ...
     }:
     let
-      blender-hip = (
-        pkgs.blender.override {
-          config.rocmSupport = true;
-          config.cudaSupport = false;
-        }
-      );
+      blender-hip = pkgs.blender.override {
+        config.rocmSupport = true;
+        config.cudaSupport = false;
+      };
     in
     {
       home.packages = [

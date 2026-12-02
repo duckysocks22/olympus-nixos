@@ -38,7 +38,7 @@
       };
 
       config = mkMerge [
-        (mkIf (cfg.enable) {
+        (mkIf cfg.enable {
           users.users.minecraft = {
             isSystemUser = true;
             group = "minecraft";

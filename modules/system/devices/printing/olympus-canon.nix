@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.olympus-canon = {
     hardware.printers.ensurePrinters = [
       {

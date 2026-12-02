@@ -2,12 +2,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:Nixos/nixpkgs/nixos-unstable";
-    nix-index-database.url = "github:nix-community/nix-index-database";
     import-tree.url = "github:vic/import-tree";
     preservation.url = "github:nix-community/preservation";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    garnix.url = "github:OSSystems/garnix-ci";
 
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +24,14 @@
     };
     disko = {
       url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    garnix = {
+      url = "github:OSSystems/garnix-ci";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri = {
@@ -82,14 +92,11 @@
         (inputs.import-tree ./pkgs)
         ./overlay.nix
         inputs.home-manager.flakeModules.home-manager
+        inputs.treefmt-nix.flakeModule
       ];
       systems = [ "x86_64-linux" ];
-      perSystem = { pkgs, ... }: {
-        devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            nixfmt-tree
-          ];
-        };
+      perSystem = { config, ... }: {
+        devShells.default = config.treefmt.build.devShell;
       };
     };
 }

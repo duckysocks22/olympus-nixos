@@ -1,10 +1,8 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.defaultNetwork =
     {
       config,
       pkgs,
-      pkgs-unstable,
       lib,
       ...
     }:

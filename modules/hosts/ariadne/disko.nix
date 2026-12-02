@@ -1,9 +1,7 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.ariadneDisko =
     {
       inputs,
-      lib,
       ...
     }:
     {

@@ -1,54 +1,49 @@
-{ inputs, self, ... }:
-{
-  flake.homeModules.git =
-    {
-      ...
-    }:
-    {
-      programs.git = {
-        enable = true;
+_: {
+  flake.homeModules.git = _: {
+    programs.git = {
+      enable = true;
 
-        ignores = [
-          "result"
-          ".direnv"
-          ".claude"
-        ];
+      ignores = [
+        "result"
+        ".direnv"
+        ".claude"
+      ];
 
-        settings = {
-          push = {
-            autoSetupRemote = true;
-          };
+      settings = {
+        push = {
+          autoSetupRemote = true;
+        };
 
-          pull = {
-            rebase = false;
-          };
+        pull = {
+          rebase = false;
+        };
 
-          init = {
-            defaultBranch = "main";
-          };
+        init = {
+          defaultBranch = "main";
+        };
 
-          commit = {
-            gpgSign = true;
-          };
+        commit = {
+          gpgSign = true;
+        };
 
-          gpg = {
-            format = "ssh";
-          };
+        gpg = {
+          format = "ssh";
+        };
 
-          user = {
-            name = "foxtrottt";
-            email = "code@olympus.moe";
-            signingKey = "~/.ssh/id_ed25519.pub";
-          };
+        user = {
+          name = "foxtrottt";
+          email = "code@olympus.moe";
+          signingKey = "~/.ssh/id_ed25519.pub";
+        };
 
-          credential = {
-            helper = "libsecret";
+        credential = {
+          helper = "libsecret";
 
-            "https://dawn.wine" = {
-              helper = "oauth";
-            };
+          "https://dawn.wine" = {
+            helper = "oauth";
           };
         };
       };
     };
+  };
 }

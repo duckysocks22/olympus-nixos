@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.copyparty =
     {
       inputs,
@@ -10,7 +9,7 @@
       imports = [ inputs.copyparty.nixosModules.default ];
 
       nixpkgs.overlays = [
-        (final: prev: {
+        (_final: prev: {
           copyparty = prev.copyparty.override {
             python3Packages = prev.python3Packages.override {
               overrides = _pyFinal: pyPrev: {

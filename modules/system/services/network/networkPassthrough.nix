@@ -1,10 +1,8 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.networkPassthrough =
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     {

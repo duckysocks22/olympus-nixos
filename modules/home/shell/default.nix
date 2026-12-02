@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.shell =
     {
       pkgs,
@@ -9,7 +8,7 @@
       ...
     }:
     let
-      attic-client = pkgs-unstable.attic-client;
+      inherit (pkgs-unstable) attic-client;
     in
     {
       imports = [

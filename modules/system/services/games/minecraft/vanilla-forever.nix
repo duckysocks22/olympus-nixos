@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.vanilla-forever =
     {
       config,
@@ -25,7 +24,7 @@
       };
 
       config = mkMerge [
-        (mkIf (cfg.enable) {
+        (mkIf cfg.enable {
           systemd.services.mc-forever = util.functions.mkSimpleService {
             description = "Minecraft Vanilla";
 

@@ -4,7 +4,6 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let
@@ -72,7 +71,8 @@
 
       systemd.services.garnixServer.environment."GARNIX_NIX_EVALK_POOL_SIZE" = "4";
       systemd.services.garnixServer.environment."GARNIX_BUILD_TIMEOUT_MINUTES" = "180";
-      systemd.services.garnixServer.environment."GARNIX_ALLOWED_LOGINS" = "dawn.wine:foxtrottt,github:duckysocks22"; # Seperate with commas
+      systemd.services.garnixServer.environment."GARNIX_ALLOWED_LOGINS" =
+        "dawn.wine:foxtrottt,github:duckysocks22"; # Seperate with commas
 
       services.postgresql.ensureDatabases = [ "garnix" ];
       services.postgresql.ensureUsers = [

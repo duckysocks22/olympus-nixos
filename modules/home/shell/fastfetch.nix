@@ -1,9 +1,6 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.fastfetch =
-    {
-      ...
-    }:
+    _:
     let
       gray = builtins.fromJSON ''"\u001b[90m"'';
     in

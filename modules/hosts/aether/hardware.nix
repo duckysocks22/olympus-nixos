@@ -1,10 +1,7 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.aetherHardware =
     {
-      config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

@@ -1,11 +1,8 @@
-{ inputs, ... }:
-{
+_: {
   flake.homeModules.fish =
     {
-      inputs,
       config,
       pkgs,
-      lib,
       ...
     }:
     {

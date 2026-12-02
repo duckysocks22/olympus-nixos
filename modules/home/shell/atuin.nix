@@ -1,9 +1,7 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.atuin =
     {
       config,
-      pkgs,
       pkgs-unstable,
       ...
     }:

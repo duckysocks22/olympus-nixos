@@ -1,10 +1,8 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.circeHardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

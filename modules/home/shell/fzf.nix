@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.fzf = {
     programs.fzf = {
       enable = true;

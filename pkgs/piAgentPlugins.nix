@@ -1,4 +1,4 @@
-{ inputs, self, ... }:
+_:
 
 {
   flake.homeModules.pi-status-line =
@@ -1391,7 +1391,6 @@
       pkgs,
       config,
       lib,
-      inputs,
       ...
     }:
     let

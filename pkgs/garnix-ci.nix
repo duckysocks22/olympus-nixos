@@ -40,12 +40,13 @@
           '';
 
       checks.garnix-patch-applies =
-        pkgs.runCommand "garnix-patch-applies" { nativeBuildInputs = [ pkgs.patch ]; } ''
-          cp -r ${inputs.garnix}/backend ./b
-          chmod -R u+w b
-          cd b
-          patch -p1 --dry-run -F0 < ${../patches/garnix-allowed-login.patch}
-          touch $out
-        '';
+        pkgs.runCommand "garnix-patch-applies" { nativeBuildInputs = [ pkgs.patch ]; }
+          ''
+            cp -r ${inputs.garnix}/backend ./b
+            chmod -R u+w b
+            cd b
+            patch -p1 --dry-run -F0 < ${../patches/garnix-allowed-login.patch}
+            touch $out
+          '';
     };
 }

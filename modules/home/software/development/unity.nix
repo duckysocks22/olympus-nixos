@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.homeModules.unity =
     {
       pkgs,

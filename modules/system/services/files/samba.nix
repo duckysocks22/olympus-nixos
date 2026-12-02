@@ -1,9 +1,7 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.samba =
     {
       config,
-      pkgs,
       ...
     }:
     {

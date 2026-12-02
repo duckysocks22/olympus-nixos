@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.amdGPU =
     {
       pkgs,
@@ -19,14 +18,10 @@
       environment.variables.RUSTICL_ENABLE = "radeonsi";
     };
 
-  flake.nixosModules.amdCPU =
-    {
-      ...
-    }:
-    {
-      boot.kernelParams = [
-        "amd_pstate=active"
-        "amd_iommu=on"
-      ];
-    };
+  flake.nixosModules.amdCPU = _: {
+    boot.kernelParams = [
+      "amd_pstate=active"
+      "amd_iommu=on"
+    ];
+  };
 }

@@ -1,9 +1,7 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.dionysusDisko =
     {
       inputs,
-      lib,
       ...
     }:
     {

@@ -1,21 +1,16 @@
-{ inputs, self, ... }:
-{
-  flake.nixosModules.bluetooth =
-    {
-      ...
-    }:
-    {
-      hardware.bluetooth = {
-        enable = true;
-        settings = {
-          General = {
-            FastConnectable = true;
-          };
+_: {
+  flake.nixosModules.bluetooth = _: {
+    hardware.bluetooth = {
+      enable = true;
+      settings = {
+        General = {
+          FastConnectable = true;
+        };
 
-          Policy = {
-            AutoEnable = false;
-          };
+        Policy = {
+          AutoEnable = false;
         };
       };
     };
+  };
 }

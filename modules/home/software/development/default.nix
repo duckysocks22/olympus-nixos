@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.homeModules.development =
     {
       inputs,

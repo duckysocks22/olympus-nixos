@@ -1,6 +1,6 @@
 { inputs, ... }: {
-  perSystem = { pkgs, lib, ... }: {
-    packages.puppygirls = pkgs.buildNpmPackage (self: {
+  perSystem = { pkgs, ... }: {
+    packages.puppygirls = pkgs.buildNpmPackage (_self: {
       pname = "puppygirls";
       version = "0.1.0";
       src = "${

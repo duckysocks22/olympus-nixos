@@ -1,8 +1,6 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.govee2mqtt =
     {
-      pkgs,
       lib,
       ...
     }:

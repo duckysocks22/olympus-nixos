@@ -1,8 +1,4 @@
-{
-  inputs,
-  ...
-}:
-{
+_: {
   flake.nixosModules.athenaDisko =
     {
       inputs,

@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.system =
     {
       inputs,
@@ -116,12 +115,11 @@
       };
 
       boot = {
-        kernelPackages = (
+        kernelPackages =
           if config ? jovian && config.jovian.steam.enable then
             pkgs.jovianPackages.linuxPackages
           else
-            pkgs.linuxPackages_latest
-        );
+            pkgs.linuxPackages_latest;
 
         kernelModules = [
           "sg"
@@ -135,10 +133,10 @@
 
       nix = {
         package = pkgs.lixPackageSets.stable.lix;
-        nixPath = lib.mapAttrsToList (n: v: "${n}=flake:${n}") inputs;
+        nixPath = lib.mapAttrsToList (n: _v: "${n}=flake:${n}") inputs;
         # nixpkgs is left out on purpose: nixpkgs.flake pins it to the system's own
         # nixpkgs, and forcing our input path clashes when the host tracks unstable.
-        registry = lib.mapAttrs (n: v: { flake = v; }) (removeAttrs inputs [ "nixpkgs" ]);
+        registry = lib.mapAttrs (_n: v: { flake = v; }) (removeAttrs inputs [ "nixpkgs" ]);
 
         optimise = {
           automatic = true;

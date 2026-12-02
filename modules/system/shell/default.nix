@@ -1,10 +1,5 @@
-{ inputs, self, ... }:
-{
-  flake.nixosModules.shell =
-    {
-      ...
-    }:
-    {
-      programs.fish.enable = true;
-    };
+_: {
+  flake.nixosModules.shell = _: {
+    programs.fish.enable = true;
+  };
 }

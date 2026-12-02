@@ -1,13 +1,8 @@
-{ inputs, self, ... }:
-{
-  flake.nixosModules.power =
-    {
-      ...
-    }:
-    {
-      services = {
-        tuned.enable = true;
-        upower.enable = true;
-      };
+_: {
+  flake.nixosModules.power = _: {
+    services = {
+      tuned.enable = true;
+      upower.enable = true;
     };
+  };
 }

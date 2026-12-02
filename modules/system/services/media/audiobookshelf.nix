@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.audiobookshelf =
     {
       pkgs-unstable,

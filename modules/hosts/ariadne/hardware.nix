@@ -1,10 +1,8 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.ariadneHardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

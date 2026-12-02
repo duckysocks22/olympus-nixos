@@ -1,8 +1,6 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.homeModules.ranger =
     {
-      lib,
       pkgs,
       ...
     }:

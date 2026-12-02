@@ -1,4 +1,4 @@
-{ ... }: {
+_: {
 
   perSystem = { pkgs, ... }: {
     packages.steamos-plymouth = pkgs.runCommand "steamos-plymouth-theme" { } ''

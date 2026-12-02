@@ -2,7 +2,6 @@
 {
   perSystem =
     {
-      self',
       system,
       lib,
       ...

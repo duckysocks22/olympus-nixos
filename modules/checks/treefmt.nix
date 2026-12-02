@@ -1,0 +1,33 @@
+_: {
+  perSystem = _: {
+    treefmt = {
+      projectRootFile = "flake.nix";
+      programs.nixfmt.enable = true;
+      programs.nixfmt.priority = 3;
+      programs.deadnix.enable = true;
+      programs.deadnix.priority = 1;
+      programs.statix.enable = true;
+      programs.statix.priority = 2;
+      programs.shellcheck.enable = true;
+      programs.yamlfmt.enable = true;
+      programs.yamlfmt.includes = [ "garnix.yaml" ];
+      settings.formatter.shellcheck.includes = [ ".githooks/*" ];
+      settings.on-unmatched = "warn";
+      flakeFormatter = true;
+      flakeCheck = true;
+
+      settings.excludes = [
+        "assets/allowlist.txt"
+        "assets/ascii.txt"
+        "assets/finance-summary/**"
+        "assets/pi/**"
+        "assets/pfp/**"
+        "assets/wallpapers/**"
+        "assets/puppygirls-web/**"
+        "secrets/*"
+        "secrets/**"
+        ".sops.yaml"
+      ];
+    };
+  };
+}

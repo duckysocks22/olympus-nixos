@@ -1,11 +1,9 @@
-{ inputs, self, ... }:
-{
+_: {
   flake.nixosModules.preservation =
     {
       inputs,
       config,
       lib,
-      pkgs,
       ...
     }:
     {

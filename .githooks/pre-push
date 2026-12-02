@@ -1,0 +1,4 @@
+#!/bin/sh
+exec < /dev/null
+set -eu
+nix flake check --no-build --keep-going --no-write-lock-file
