@@ -1,9 +1,18 @@
 #!/bin/sh
 set -eu
 staged=$(mktemp)
-trap 'rm -f "$staged"' EXIT
+unstaged=$(mktemp)
+trap 'rm -f "$staged" "$unstaged"' EXIT
+
 git diff --cached --name-only --diff-filter=ACMR -z > "$staged"
-nix fmt
-if [ -s "$staged" ]; then
-  git add --pathspec-from-file="$staged" --pathspec-file-nul
+[ -s "$staged" ] || exit 0
+
+git diff --name-only | sort > "$unstaged"
+partial=$(git diff --cached --name-only --diff-filter=ACMR | sort | comm -12 - "$unstaged")
+
+xargs -0 --no-run-if-empty nix fmt --
+git add --pathspec-from-file="$staged" --pathspec-file-nul
+
+if [ -n "$partial" ]; then
+  printf 'pre-commit; unstaged edits to these files are now staged too:\n%s\n' "$partial" >&2
 fi

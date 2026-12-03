@@ -95,8 +95,13 @@
         inputs.treefmt-nix.flakeModule
       ];
       systems = [ "x86_64-linux" ];
-      perSystem = { config, ... }: {
-        devShells.default = config.treefmt.build.devShell;
+      perSystem = { config, pkgs, ... }: {
+        devShells.default = pkgs.mkShell {
+          inputsFrom = [ config.treefmt.build.devShell ];
+          shellHook = ''
+            git rev-parse --git-dir >/dev/null 2>&1 && git config --local core.hooksPath .githooks || true
+          '';
+        };
       };
     };
 }
