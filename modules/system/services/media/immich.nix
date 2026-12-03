@@ -87,5 +87,9 @@ _: {
           "network-online.target"
         ];
       };
+
+      systemd.services.immich-machine-learning.serviceConfig.BindReadOnlyPaths = [
+        "/dev/null:/etc/ld-nix.so.preload"
+      ];
     };
 }
