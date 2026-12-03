@@ -20,16 +20,7 @@ _: {
         nvidia = {
           open = true;
           modesetting.enable = true;
-          package =
-            let
-              base = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
-            in
-            base
-            // {
-              open = base.open.overrideAttrs (old: {
-                patches = (old.patches or [ ]) ++ [ ../../../patches/nvidia-open-kernel-7.2.patch ];
-              });
-            };
+          package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
         };
       };
 
