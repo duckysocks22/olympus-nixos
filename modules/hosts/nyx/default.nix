@@ -67,7 +67,6 @@
       self.nixosModules.jellyfin
       self.nixosModules.navidrome
       #self.nixosModules.explo
-      self.nixosModules.freshrss
       self.nixosModules.audiobookshelf
       self.nixosModules.qbittorrent
       self.nixosModules.immich

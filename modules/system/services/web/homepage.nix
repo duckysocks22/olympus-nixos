@@ -106,15 +106,6 @@ _: {
                   siteMonitor = "http://localhost:8000";
                 };
               }
-
-              {
-                "FreshRSS" = {
-                  description = "Self-Hosted RSS Feed. | Requires mTLS";
-                  icon = "freshrss.png";
-                  href = "https://rss.olympus.moe";
-                  ping = "http://localhost:8082";
-                };
-              }
             ];
           }
 
