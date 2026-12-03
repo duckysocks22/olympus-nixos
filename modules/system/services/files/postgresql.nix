@@ -18,7 +18,7 @@ _: {
       };
 
       systemd.tmpfiles.rules = [
-        "z /media/hdd1/services/postgresql 0770 postgresql sql"
+        "Z /media/hdd1/services/postgresql 0770 postgresql sql"
       ];
 
       users.users.postgresql = {

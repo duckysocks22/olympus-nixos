@@ -34,7 +34,7 @@
       users.groups.futo-notes = { };
 
       systemd.tmpfiles.rules = [
-        "z /media/hdd1/services/futo-notes 0700 futo-notes futo-notes"
+        "Z /media/hdd1/services/futo-notes 0700 futo-notes futo-notes"
       ];
     };
 }

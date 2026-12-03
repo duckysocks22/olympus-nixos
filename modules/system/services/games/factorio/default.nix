@@ -59,7 +59,7 @@ _: {
           users.groups.factorio = { };
 
           systemd.tmpfiles.rules = [
-            "z /media/hdd1/game-servers/factorio 0700 factorio factorio"
+            "Z /media/hdd1/game-servers/factorio 0700 factorio factorio"
           ];
         })
       ];

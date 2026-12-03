@@ -47,7 +47,7 @@
           users.groups.minecraft = { };
 
           systemd.tmpfiles.rules = [
-            "z /media/hdd1/game-servers/minecraft 0700 minecraft minecraft"
+            "Z /media/hdd1/game-servers/minecraft 0700 minecraft minecraft"
           ];
         })
       ];

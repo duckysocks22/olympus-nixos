@@ -31,7 +31,7 @@ _: {
       users.groups.actual-budget = { };
 
       systemd.tmpfiles.rules = [
-        "z /media/hdd1/services/actual-finance 0700 actual-budget actual-budget"
+        "Z /media/hdd1/services/actual-finance 0700 actual-budget actual-budget"
       ];
     };
 }

@@ -140,7 +140,7 @@ _: {
       users.groups.copyparty = { };
 
       systemd.tmpfiles.rules = [
-        "z /media/hdd1/copyparty 0700 copyparty copyparty"
+        "Z /media/hdd1/copyparty 0700 copyparty copyparty"
       ];
     };
 }
