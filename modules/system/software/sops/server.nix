@@ -3,18 +3,19 @@ _: {
     {
       inputs,
       config,
+      pkgs,
       ...
     }:
     let
-      serverShared = ../../../../secrets/server-shared.yaml;
-      common = ../../../../secrets/common.yaml;
+      serverShared = "${pkgs.secrets}/share/secrets/server-shared.yaml";
+      common = "${pkgs.secrets}/share/secrets/common.yaml";
     in
     {
       imports = [
         inputs.sops-nix.nixosModules.sops
       ];
 
-      sops.defaultSopsFile = ../../../../secrets/nyx-nixos.yaml;
+      sops.defaultSopsFile = "${pkgs.secrets}/share/secrets/nyx-nixos.yaml";
       sops.defaultSopsFormat = "yaml";
       sops.useSystemdActivation = true;
 
@@ -117,19 +118,19 @@ _: {
         owner = "mollysocket";
       };
       sops.secrets."factorio_user" = {
-        sopsFile = ../../../../secrets/nyx-nixos.json;
+        sopsFile = "${pkgs.secrets}/share/secrets/nyx-nixos.json";
 
         format = "json";
       };
 
       sops.secrets."factorio_token" = {
-        sopsFile = ../../../../secrets/nyx-nixos.json;
+        sopsFile = "${pkgs.secrets}/share/secrets/nyx-nixos.json";
 
         format = "json";
       };
 
       sops.secrets."factorio_game_password" = {
-        sopsFile = ../../../../secrets/nyx-nixos.json;
+        sopsFile = "${pkgs.secrets}/share/secrets/nyx-nixos.json";
 
         format = "json";
       };

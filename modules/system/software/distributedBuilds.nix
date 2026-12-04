@@ -3,6 +3,7 @@ _: {
     {
       config,
       lib,
+      pkgs,
       ...
     }:
     let
@@ -19,7 +20,7 @@ _: {
     in
     {
       sops.secrets."remotebuild/privateKey" = {
-        sopsFile = ../../../secrets/${config.networking.hostName}.yaml;
+        sopsFile = "${pkgs.secrets}/share/secrets/${config.networking.hostName}.yaml";
         mode = "0600";
         restartUnits = [ "nix-daemon.service" ];
       };

@@ -6,7 +6,7 @@ _: {
       ...
     }:
     let
-      serverShared = ../../../../secrets/server-shared.yaml;
+      serverShared = "${pkgs.secrets}/share/secrets/server-shared.yaml";
     in
     {
       # Packages needed for some runner actions

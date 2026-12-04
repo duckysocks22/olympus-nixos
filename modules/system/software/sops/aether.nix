@@ -3,18 +3,19 @@ _: {
     {
       inputs,
       config,
+      pkgs,
       ...
     }:
     let
-      serverShared = ../../../../secrets/server-shared.yaml;
-      common = ../../../../secrets/common.yaml;
+      serverShared = "${pkgs.secrets}/share/secrets/server-shared.yaml";
+      common = "${pkgs.secrets}/share/secrets/common.yaml";
     in
     {
       imports = [
         inputs.sops-nix.nixosModules.sops
       ];
 
-      sops.defaultSopsFile = ../../../../secrets/aether-nixos.yaml;
+      sops.defaultSopsFile = "${pkgs.secrets}/share/secrets/aether-nixos.yaml";
       sops.defaultSopsFormat = "yaml";
       sops.useSystemdActivation = true;
 

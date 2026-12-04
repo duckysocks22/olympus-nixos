@@ -3,17 +3,18 @@ _: {
     {
       inputs,
       config,
+      pkgs,
       ...
     }:
     let
-      common = ../../../../secrets/common.yaml;
+      common = "${pkgs.secrets}/share/secrets/common.yaml";
     in
     {
       imports = [
         inputs.sops-nix.nixosModules.sops
       ];
 
-      sops.defaultSopsFile = ../../../../secrets/${config.networking.hostName}.yaml;
+      sops.defaultSopsFile = "${pkgs.secrets}/share/secrets/${config.networking.hostName}.yaml";
       sops.defaultSopsFormat = "yaml";
       sops.useSystemdActivation = true;
 

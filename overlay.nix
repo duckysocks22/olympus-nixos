@@ -9,6 +9,7 @@
       inherit (prev.lixPackageSets.stable) nix-eval-jobs;
       inherit (self.packages.${system})
         assets
+        secrets
         decky-lsfg-vk
         decky-helixsrmanager
         futo-notes

@@ -3,12 +3,16 @@ _: {
     {
       inputs,
       config,
+      pkgs,
       ...
     }:
+    let
+      commonFile = "${pkgs.secrets}/share/secrets/common.yaml";
+    in
     {
       imports = [ inputs.sops-nix.homeModules.sops ];
 
-      sops.defaultSopsFile = ../../../../secrets/homeSecrets.yaml;
+      sops.defaultSopsFile = "${pkgs.secrets}/share/secrets/homeSecrets.yaml";
       sops.defaultSopsFormat = "yaml";
 
       sops.age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
@@ -19,15 +23,15 @@ _: {
       sops.secrets."fireworks/api-key" = { };
 
       sops.secrets."aiApiKey/openrouter/apiKey" = {
-        sopsFile = ../../../../secrets/common.yaml;
+        sopsFile = commonFile;
       };
 
       sops.secrets."aiApiKey/fireworks/apiKey" = {
-        sopsFile = ../../../../secrets/common.yaml;
+        sopsFile = commonFile;
       };
 
       sops.secrets."aiApiKey/opencode-go/apiKey" = {
-        sopsFile = ../../../../secrets/common.yaml;
+        sopsFile = commonFile;
       };
     };
 }

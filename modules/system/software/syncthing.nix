@@ -2,11 +2,11 @@ _: {
   flake.nixosModules.syncthing =
     {
       config,
+      pkgs,
       ...
     }:
     let
-
-      hostSecrets = ../../../secrets/${config.networking.hostName}.yaml;
+      hostSecrets = "${pkgs.secrets}/share/secrets/${config.networking.hostName}.yaml";
     in
     {
       services.syncthing = {
@@ -98,7 +98,7 @@ _: {
       };
       sops.secrets."syncthing/pass" = {
         owner = "syncthing";
-        sopsFile = ../../../secrets/common.yaml;
+        sopsFile = "${pkgs.secrets}/share/secrets/common.yaml";
       };
     };
 }

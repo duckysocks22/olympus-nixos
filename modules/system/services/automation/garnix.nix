@@ -4,10 +4,11 @@
     {
       config,
       lib,
+      pkgs,
       ...
     }:
     let
-      serverShared = ../../../../secrets/server-shared.yaml;
+      serverShared = "${pkgs.secrets}/share/secrets/server-shared.yaml";
     in
     {
       imports = [

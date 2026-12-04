@@ -3,6 +3,7 @@ _: {
     {
       config,
       pkgs-unstable,
+      pkgs,
       ...
     }:
     let
@@ -41,7 +42,7 @@ _: {
       users.users.${hostUsers.${config.networking.hostName}}.extraGroups = [ "netbird-wt0" ];
 
       sops.secrets."netbird/setupKey/${config.networking.hostName}" = {
-        sopsFile = ../../../secrets/${config.networking.hostName}.yaml;
+        sopsFile = "${pkgs.secrets}/share/secrets/${config.networking.hostName}.yaml";
         mode = "640";
         owner = "netbird-wt0";
         group = "netbird-wt0";

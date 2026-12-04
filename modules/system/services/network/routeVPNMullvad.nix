@@ -58,7 +58,7 @@ _: {
       };
 
       sops.secrets."netbird/api/pat" = {
-        sopsFile = ../../../../secrets/${config.networking.hostName}.yaml;
+        sopsFile = "${pkgs.secrets}/share/secrets/${config.networking.hostName}.yaml";
         mode = "640";
         owner = "root";
         group = "root";
