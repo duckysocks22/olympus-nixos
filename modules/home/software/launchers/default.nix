@@ -3,6 +3,7 @@ _: {
     {
       config,
       pkgs,
+      pkgs-unstable,
       lib,
       ...
     }:
@@ -21,17 +22,23 @@ _: {
           r2modman
           xivlauncher
           nexus-launcher
+          (olympus.override { finderHints = [ "~/.local/share/Steam/steamapps/common/Celeste" ]; })
           (config.lib.functions.wrapNoHardened heroic "heroic" {
             execPrefix = [ "${gamemoderun}/bin/gamemoderun" ];
           })
           (config.lib.functions.wrapNoHardened vacuum-tube "VacuumTube" {
             execPrefix = [ "${gamemoderun}/bin/gamemoderun" ];
           })
-          (olympus.override { celesteWrapper = "steam-run"; })
         ]
-        # nixpkgs-unstable's cargo hook forces system AWS-LC, which
-        # deadlock-mod-manager does not provide; keep it off the deck user.
-        ++ lib.optionals (config.home.username != "deck") [ deadlock-mod-manager ];
+        ++ (
+          with pkgs-unstable;
+          [
+            (config.lib.functions.wrapNoHardened greenlight-stream "greenlight-stream" {
+              execPrefix = [ "${gamemoderun}/bin/gamemoderun" ];
+            })
+          ]
+          ++ lib.optionals (config.home.username != "deck") [ deadlock-mod-manager ]
+        );
 
       programs.mangohud = {
         enable = true;
