@@ -89,6 +89,7 @@
       self.nixosModules.mollysocket
       self.nixosModules.ntfy
       self.nixosModules.sso
+      self.nixosModules.tinyauth
       self.nixosModules.atuinServer
       self.nixosModules.futo-notes-server
       self.nixosModules.atticd

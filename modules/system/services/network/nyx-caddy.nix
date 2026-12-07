@@ -26,14 +26,10 @@
         '';
 
         extraConfig = ''
-          (mtls) {
-            tls {
-              client_auth {
-                mode require_and_verify
-                trust_pool file {
-                  pem_file ${config.sops.secrets."caddy/ca-cert".path}
-                }
-              }
+          (auth) {
+            forward_auth 127.0.0.1:1412 {
+              uri /api/auth/caddy
+              copy_headers Remote-User Remote-Name Remote-Email Remote-Groups
             }
           }
 
@@ -101,7 +97,7 @@
         '';
 
         virtualHosts."https://seerr.puppygirls.net".extraConfig = ''
-          import mtls
+          import auth
           import arrcors
 
           reverse_proxy 127.0.0.1:5055 {
@@ -112,7 +108,7 @@
         '';
 
         virtualHosts."https://radarr.puppygirls.net".extraConfig = ''
-          import mtls
+          import auth
           import arrcors
 
           reverse_proxy 127.0.0.1:5056 {
@@ -126,7 +122,7 @@
         '';
 
         virtualHosts."https://sonarr.puppygirls.net".extraConfig = ''
-          import mtls
+          import auth
           import arrcors
 
           reverse_proxy 127.0.0.1:5057 {
@@ -140,7 +136,7 @@
         '';
 
         virtualHosts."https://prowlarr.puppygirls.net".extraConfig = ''
-          import mtls
+          import auth
           import arrcors
 
           reverse_proxy 127.0.0.1:5058 {
@@ -166,7 +162,7 @@
         '';
 
         virtualHosts."https://ofsm.puppygirls.net".extraConfig = ''
-          import mtls
+          import auth
           reverse_proxy 127.0.0.1:42702
 
           import bunny
@@ -190,15 +186,21 @@
           import bunny
         '';
 
+        virtualHosts."https://auth.olympus.moe".extraConfig = ''
+          reverse_proxy 127.0.0.1:1412
+
+          import bunny
+        '';
+
         virtualHosts."https://rss.olympus.moe".extraConfig = ''
-          import mtls
+          import auth
           reverse_proxy 127.0.0.1:8082
 
           import bunny
         '';
 
         virtualHosts."https://rsshub.olympus.moe".extraConfig = ''
-          import mtls
+          import auth
 
           reverse_proxy 127.0.0.1:1200
 
@@ -206,7 +208,7 @@
         '';
 
         virtualHosts."https://copy.olympus.moe".extraConfig = ''
-          import mtls
+          import auth
 
           @mkcol_phonebackup {
             method MKCOL
@@ -229,14 +231,14 @@
         '';
 
         virtualHosts."https://immich.olympus.moe".extraConfig = ''
-          import mtls
+          import auth
           reverse_proxy 127.0.0.1:2283
 
           import bunny
         '';
 
         virtualHosts."https://home.olympus.moe".extraConfig = ''
-          import mtls
+          import auth
           reverse_proxy 127.0.0.1:8123
 
           import bunny
@@ -245,7 +247,7 @@
         virtualHosts."https://budget.olympus.moe".extraConfig = ''
           encode gzip zstd
           reverse_proxy 127.0.0.1:5006
-          import mtls
+          import auth
 
           import bunny
         '';
@@ -266,7 +268,7 @@
         '';
 
         virtualHosts."dash.olympus.moe".extraConfig = ''
-          import mtls
+          import auth
           reverse_proxy 127.0.0.1:8085
 
           import bunny
@@ -286,7 +288,7 @@
 
         virtualHosts."explo.olympus.moe".extraConfig = ''
           reverse_proxy 127.0.0.1:7288
-          import mtls
+          import auth
 
           import bunny
         '';
