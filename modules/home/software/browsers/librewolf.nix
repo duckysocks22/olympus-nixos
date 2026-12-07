@@ -376,6 +376,11 @@ _: {
                       keyword = "ta";
                     }
                     {
+                      name = "Backloggd";
+                      url = "https://www.backloggd.com/settings/";
+                      keyword = "backlog";
+                    }
+                    {
                       name = "How Long To Beat";
                       url = "https://howlongtobeat.com";
                       keyword = "hltb";
