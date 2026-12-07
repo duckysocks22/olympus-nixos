@@ -371,9 +371,9 @@ _: {
                   toolbar = false;
                   bookmarks = [
                     {
-                      name = "Backloggd";
-                      url = "https://backloggd.com/";
-                      keyword = "backlog";
+                      name = "TrueAchivements";
+                      url = "https://trueachievements.com/";
+                      keyword = "ta";
                     }
                     {
                       name = "How Long To Beat";
