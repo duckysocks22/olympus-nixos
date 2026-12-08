@@ -62,6 +62,7 @@
       self.nixosModules.copyparty
       self.nixosModules.samba
       self.nixosModules.postgresql
+      self.nixosModules.nextcloud
 
       # (Services): Media
       self.nixosModules.jellyfin

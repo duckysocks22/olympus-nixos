@@ -309,6 +309,40 @@
             file_server
           }
         '';
+
+        virtualHosts."https://cloud.olympus.moe".extraConfig = ''
+          root * ${config.services.nextcloud.finalPackage}
+
+          encode zstd gzip
+
+          header {
+            X-Content-Type-Options nosniff
+            X-Robots-Tag "noindex, nofollow"
+            X-Permitted-Cross-Domain-Policies none
+            X-Frame-Options SAMEORIGIN
+            Referrer-Policy no-referrer
+            Strict-Transport-Security "max-age=15552000; includeSubDomains"
+            -X-Powered-By
+          }
+
+          redir /remote /remote.php{uri} 301
+          redir /.well-known/carddav /remote.php/dav/ 301
+          redir /.well-known/caldav /remote.php/dav/ 301
+
+          @blocked path /data/* /config/* /lib/* /3rdparty/* /templates/* /tests/* /build/* /autotest/* /occ /console /db_* /issue* /indie*
+          respond @blocked 404
+
+          php_fastcgi unix/${config.services.phpfpm.pools.nextcloud.socket} {
+            env HTTPS on
+            read_timeout 120s
+          }
+
+          file_server {
+            hide .*
+          }
+
+          import bunny
+        '';
       };
 
       networking.firewall.allowedTCPPorts = [
