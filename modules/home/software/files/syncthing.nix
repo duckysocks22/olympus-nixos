@@ -4,6 +4,7 @@ _: {
       config,
       osConfig,
       lib,
+      pkgs,
       ...
     }:
     let
@@ -32,12 +33,54 @@ _: {
         "!FFXIV_CHR004000174C7A37AE"
         "*"
       ];
+
+      trayIcons = {
+        "preferences-other" = [
+          "actions"
+          "apps"
+          "categories"
+        ];
+        "folder-sync" = [
+          "actions"
+          "places"
+        ];
+        "text-x-generic" = [ "mimetypes" ];
+        "help-about" = [ "actions" ];
+        "window-close" = [ "actions" ];
+        "network-connect" = [ "actions" ];
+      };
+
+      trayIconSizes = [
+        "16x16"
+        "22x22"
+        "24x24"
+      ];
+
+      trayIconFiles = lib.listToAttrs (
+        lib.concatLists (
+          lib.mapAttrsToList (
+            name: contexts:
+            lib.concatLists (
+              map (
+                size:
+                map (context: {
+                  name = ".local/share/icons/hicolor/${size}/${context}/${name}.svg";
+                  value.source = "${pkgs.papirus-icon-theme}/share/icons/Papirus/${size}/${context}/${name}.svg";
+                }) contexts
+              ) trayIconSizes
+            )
+          ) trayIcons
+        )
+      );
     in
     {
-      home.file.".xlcore/.stignore" = {
-        text = lib.concatStringsSep "\n" (ffxivIgnorePatterns ++ [ "" ]);
-        force = true;
-      };
+      home.file = {
+        ".xlcore/.stignore" = {
+          text = lib.concatStringsSep "\n" (ffxivIgnorePatterns ++ [ "" ]);
+          force = true;
+        };
+      }
+      // trayIconFiles;
 
       services.syncthing = {
         enable = true;
@@ -100,6 +143,32 @@ _: {
           username = "foxtrot";
           passwordFile = "${config.sops.secrets."syncthing/pass".path}";
         };
+      };
+
+      # syncthingtray
+
+      home.packages = [ pkgs.syncthingtray-minimal ];
+
+      systemd.user.services.syncthingtray = {
+        Unit = {
+          Description = "Syncthing Tray";
+          PartOf = [ "graphical-session.target" ];
+          After = [
+            "graphical-session.target"
+            "dms.service"
+            "syncthing.service"
+          ];
+          Wants = [ "syncthing.service" ];
+        };
+
+        Service = {
+          ExecStart = "${pkgs.syncthingtray-minimal}/bin/syncthingtray -g --wait --single-instance";
+          Environment = [ "QT_QPA_PLATFORM=wayland QT_QPA_PLATFORMTHEME=qt6ct icon_theme=Papirus-Dark" ];
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+
+        Install.WantedBy = [ "graphical-session.target" ];
       };
     };
 }
