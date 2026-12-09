@@ -58,7 +58,7 @@ _: {
 
             {
               directory = "/media/ffxiv";
-              mode = "755";
+              mode = "770";
               group = "users";
             }
 

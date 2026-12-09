@@ -92,6 +92,8 @@ _: {
 
           ];
 
+          theme.adwaitaForSteam.enable = false;
+
           home = {
             username = "foxtrot";
             homeDirectory = nixosConfig.users.users.foxtrot.home;
