@@ -1,5 +1,7 @@
 #!/bin/sh
+exec < /dev/null
 set -eu
+
 staged=$(mktemp)
 unstaged=$(mktemp)
 trap 'rm -f "$staged" "$unstaged"' EXIT
@@ -7,12 +9,20 @@ trap 'rm -f "$staged" "$unstaged"' EXIT
 git diff --cached --name-only --diff-filter=ACMR -z > "$staged"
 [ -s "$staged" ] || exit 0
 
+nix=$(command -v nix || printf '/run/current-system/sw/bin/nix')
+if [ ! -x "$nix" ]; then
+  printf 'pre-commit: nix not found, skipping formatting\n' >&2
+  exit 0
+fi
+
 git diff --name-only | sort > "$unstaged"
 partial=$(git diff --cached --name-only --diff-filter=ACMR | sort | comm -12 - "$unstaged")
 
-xargs -0 --no-run-if-empty nix fmt --
+# xargs must read the staged paths from the file, not from stdin
+xargs -0 --no-run-if-empty "$nix" fmt -- < "$staged"
+
 git add --pathspec-from-file="$staged" --pathspec-file-nul
 
 if [ -n "$partial" ]; then
-  printf 'pre-commit; unstaged edits to these files are now staged too:\n%s\n' "$partial" >&2
+  printf 'pre-commit: formatter re-staged whole files that also had unstaged edits:\n%s\n' "$partial" >&2
 fi
