@@ -177,8 +177,12 @@ _: {
               "NetworkManager.service"
               "NetworkManager-ensure-profiles.service"
               "iwd.service"
+              "sops-install-secrets.service"
             ];
-            wants = [ "NetworkManager-ensure-profiles.service" ];
+            wants = [
+              "NetworkManager-ensure-profiles.service"
+              "sops-install-secrets.service"
+            ];
             path = [
               pkgs.coreutils
               pkgs.gawk
