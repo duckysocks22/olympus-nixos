@@ -120,7 +120,6 @@ _: {
                 ".config/fish"
                 ".config/Lunatask"
                 ".config/containers"
-                ".config/syncthingtray.ini"
                 ".local/state/dms"
                 ".local/state/nvim"
                 ".local/state/neovim"
@@ -134,7 +133,6 @@ _: {
                 ".steam"
                 ".xlcore"
                 ".ffxiv"
-                ".histfile"
                 "ffxiv"
                 "olympus-nixos"
                 "Desktop"
@@ -148,6 +146,7 @@ _: {
               ];
               files = [
                 ".histfile"
+                ".config/syncthingtray.ini"
               ];
             };
             root = {
