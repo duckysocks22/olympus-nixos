@@ -145,6 +145,11 @@ _: {
         };
       };
 
+      systemd.user.services.syncthing.Unit = {
+        After = [ "sops-nix.service" ];
+        Wants = [ "sops-nix.service" ];
+      };
+
       # syncthingtray
 
       home.packages = [ pkgs.syncthingtray-minimal ];

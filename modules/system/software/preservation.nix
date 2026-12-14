@@ -61,7 +61,8 @@ _: {
               mode = "770";
               group = "users";
             }
-
+          ]
+          ++ lib.optionals (config.users.users ? deck) [
             {
               directory = "/var/lib/decky-loader";
               user = "deck";
