@@ -121,6 +121,7 @@ _: {
                 ".config/fish"
                 ".config/Lunatask"
                 ".config/containers"
+                ".config/nicotine"
                 ".local/state/dms"
                 ".local/state/nvim"
                 ".local/state/neovim"
