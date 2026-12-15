@@ -93,8 +93,6 @@ _: {
             betterSettings.enable = true;
             betterUploadButton.enable = true;
             fixImagesQuality.enable = true;
-            fixYoutubeEmbeds.enable = true;
-            youtubeAdblock.enable = true;
             clearUrls.enable = true;
             messageLinkEmbeds.enable = true;
             translate.enable = true;
