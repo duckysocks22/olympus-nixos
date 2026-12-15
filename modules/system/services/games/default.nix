@@ -14,7 +14,9 @@
         enable = true;
         servers = {
           vanilla-forever.enable = true; # Enable Minecraft Vanilla 'Forever World' server
-          ntnh.enable = false; # Enable Minecraft "Nuclear Tech: New Horizons"
+          ntnh.enable = false; # Enable Minecraft "Nuclear Tech: New Horizons" server
+          star-technology.enable = true; # Enable Minecraft "Star Technology" server
+          monifactory.enable = false; # Enable Minecraft "Monifactory" server
         };
       };
 

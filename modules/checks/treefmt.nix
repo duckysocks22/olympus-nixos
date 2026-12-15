@@ -27,6 +27,7 @@ _: {
         "assets/pfp/**"
         "assets/wallpapers/**"
         "assets/puppygirls-web/**"
+        "assets/minecraft/**"
         "secrets/*"
         "secrets/**"
         ".sops.yaml"

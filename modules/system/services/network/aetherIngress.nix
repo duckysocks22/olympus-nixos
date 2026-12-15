@@ -23,29 +23,12 @@ _: {
               proto = "udp";
               destination = "192.168.10.253:853";
             }
-            {
-              sourcePort = 25565;
-              destination = "192.168.10.253:25665";
-            }
-            {
-              sourcePort = 25665;
-              destination = "192.168.10.253:25665";
-            }
-            {
-              sourcePort = 25865;
-              destination = "192.168.10.253:25865";
-            }
           ];
         };
 
         networking.firewall = {
           allowedUDPPorts = [ 853 ];
-          allowedTCPPorts = [
-            853
-            25565
-            25665
-            25865
-          ];
+          allowedTCPPorts = [ 853 ];
         };
 
         # No .network file for nb-wt0: matching one makes networkd claim the

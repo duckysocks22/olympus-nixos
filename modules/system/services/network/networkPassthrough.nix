@@ -3,8 +3,17 @@ _: {
     {
       config,
       pkgs,
+      lib,
       ...
     }:
+    let
+      mcPorts = [
+        25665 # NTNH
+        25765 # Star Technology
+        25865 # Vanilla Forever World
+        25965 # Monifactory
+      ];
+    in
     {
       services.caddy = {
         enable = true;
@@ -40,6 +49,16 @@ _: {
                 }
               }
             }
+
+            ${lib.concatMapStringsSep "\n" (port: ''
+              :${toString port} {
+                route {
+                  proxy {
+                    upstream 192.168.200.2:${toString port}
+                  }
+                }
+              }
+            '') mcPorts}
           }
         '';
       };
@@ -48,6 +67,7 @@ _: {
         80
         443
         33093
-      ];
+      ]
+      ++ mcPorts;
     };
 }

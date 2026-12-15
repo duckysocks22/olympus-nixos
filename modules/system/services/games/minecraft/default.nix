@@ -4,6 +4,7 @@
     {
       config,
       lib,
+      pkgs,
       ...
     }:
     let
@@ -21,6 +22,8 @@
       imports = [
         inputs.self.nixosModules.vanilla-forever
         inputs.self.nixosModules.ntnh
+        inputs.self.nixosModules.star-technology
+        inputs.self.nixosModules.monifactory
       ];
 
       options = {
@@ -48,6 +51,10 @@
 
           systemd.tmpfiles.rules = [
             "Z /media/hdd1/game-servers/minecraft 0700 minecraft minecraft"
+          ];
+
+          environment.systemPackages = with pkgs; [
+            rcon-cli
           ];
         })
       ];
