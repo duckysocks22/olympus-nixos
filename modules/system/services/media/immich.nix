@@ -10,7 +10,7 @@ _: {
       services.immich = {
         enable = true;
         package = pkgs-unstable.immich;
-        host = "192.168.10.253";
+        host = "127.0.0.1";
         port = 2283;
         openFirewall = false;
         environment.IMMICH_LOG_LEVEL = "warn";
@@ -18,6 +18,19 @@ _: {
         accelerationDevices = [ "/dev/dri/renderD128" ];
 
         settings = {
+          oauth = {
+            enabled = true;
+            issuerUrl = "https://sso.olympus.moe";
+            clientId = "ec5b96e2-2034-4c32-b187-39472320fc30";
+            clientSecret._secret = config.sops.secrets."immich/oidc-client-secret".path;
+            scope = "openid email profile";
+            signingAlgorithm = "RS256";
+            tokenEndpointAuthMethod = "client_secret_post";
+            storageLabelClaim = "preferred_username";
+            buttonText = "Sign in with Pocket ID";
+            autoRegister = true;
+            autoLaunch = false;
+          };
           backup = {
             database = {
               enabled = true;

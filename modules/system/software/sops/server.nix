@@ -106,6 +106,7 @@ _: {
       sops.secrets."forgejo-runner/environment" = { };
       sops.secrets."navidrome/environment" = { };
       sops.secrets."immich/secrets" = { };
+      sops.secrets."immich/oidc-client-secret" = { };
       sops.secrets."remotebuilder/athena" = { };
       sops.secrets."remotebuilder/circe" = { };
       sops.secrets."admin/user" = { };
