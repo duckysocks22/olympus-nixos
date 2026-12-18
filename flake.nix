@@ -30,8 +30,8 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    garnix = {
-      url = "github:OSSystems/garnix-ci";
+    nixbot = {
+      url = "github:Mic92/nixbot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri = {

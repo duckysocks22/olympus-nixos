@@ -11,10 +11,6 @@
         localSystem = "x86_64-linux";
         config.allowUnfree = true;
       };
-      flakeInputs = inputs.garnix.inputs;
-      flakePackages = inputs.garnix.packages.x86_64-linux // {
-        backend_garnix = self.packages.x86_64-linux.garnix-server;
-      };
     };
 
     modules = [
@@ -74,7 +70,7 @@
 
       # (Services): Automation
       self.nixosModules.home-assistant
-      self.nixosModules.garnix
+      self.nixosModules.nixbot
       self.nixosModules.forgejo-dawnwine-runner
 
       # (Services): Game Servers
