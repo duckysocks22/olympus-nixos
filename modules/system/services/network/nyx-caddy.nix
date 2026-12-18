@@ -1,9 +1,9 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.nyx-caddy =
     {
       config,
       pkgs,
+      lib,
       ...
     }:
     {
@@ -169,18 +169,14 @@
         '';
 
         # olympus.moe
-        virtualHosts."https://ci.olympus.moe".extraConfig = ''
-          handle /api* {
-            reverse_proxy 127.0.0.1:8321 {
-              flush_interval -1
+        virtualHosts."https://nixbot.olympus.moe".extraConfig = ''
+          reverse_proxy 127.0.0.1:8010 {
+            flush_interval -1
+            header_up Host {upstream_hostport}
+
+            transport http {
+              versions 1.1
             }
-          }
-          handle /_next/static/* {
-            root * ${inputs.garnix.packages.x86_64-linux.frontend_default}/public
-            file_server
-          }
-          handle {
-            reverse_proxy 127.0.0.1:3000
           }
 
           import bunny
@@ -349,5 +345,7 @@
         80
         443
       ];
+
+      services.nginx.enable = lib.mkForce false;
     };
 }

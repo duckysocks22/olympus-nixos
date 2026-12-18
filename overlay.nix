@@ -1,12 +1,11 @@
 { self, ... }:
 {
   flake.overlays.olympus =
-    final: prev:
+    final: _prev:
     let
       system = final.stdenv.hostPlatform.system;
     in
     {
-      inherit (prev.lixPackageSets.stable) nix-eval-jobs;
       inherit (self.packages.${system})
         assets
         secrets
@@ -24,7 +23,6 @@
         vm-test
         xlm
         nexus-launcher
-        garnix-server
         ;
     };
 }
