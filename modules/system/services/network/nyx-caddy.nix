@@ -33,6 +33,17 @@ _: {
             }
           }
 
+          (mtls) {
+            tls {
+              client_auth {
+                mode require_and_verify
+                trust_pool file {
+                  pem_file ${config.sops.secrets."caddy/ca-cert".path}
+                }
+              }
+            }
+          }
+
           (bunny) {
             tls {
               dns bunny {$BUNNY_API}
@@ -204,7 +215,7 @@ _: {
         '';
 
         virtualHosts."https://copy.olympus.moe".extraConfig = ''
-          import auth
+          import mtls
 
           @mkcol_phonebackup {
             method MKCOL
@@ -227,7 +238,6 @@ _: {
         '';
 
         virtualHosts."https://immich.olympus.moe".extraConfig = ''
-          import auth
           reverse_proxy 127.0.0.1:2283
 
           import bunny
