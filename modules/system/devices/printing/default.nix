@@ -15,5 +15,7 @@ _: {
           canon-cups-ufr2
         ];
       };
+
+      hardware.sane.enable = true;
     };
 }

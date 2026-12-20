@@ -30,6 +30,8 @@ _: {
           "input"
           "networkmanager"
           "wheel"
+          "scanner"
+          "lp"
         ];
 
         openssh.authorizedKeys.keys = [
