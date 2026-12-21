@@ -54,6 +54,19 @@ _: {
             end
           '';
 
+          memalloc = ''
+            switch "$argv[1]"
+              case -h --help
+                echo "Usage: memalloc [command]"
+                echo "Run specified command with glib memalloc instead of graphene-hardened"
+                return 0
+            end
+
+            bwrap --dev-bind / / \
+                --ro-bind /dev/null "$(readlink -f /etc/ld-nix.so.preload)" \
+                -- $argv
+          '';
+
           encode = ''
             switch "$argv[1]"
               case -h --help
