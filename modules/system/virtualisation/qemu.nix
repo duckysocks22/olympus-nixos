@@ -25,5 +25,9 @@ _: {
       ];
 
       systemd.services.libvirtd.wantedBy = lib.mkForce [ ];
+
+      # Following option is set due to 'CVE-2026-149223' in package 'cloud-hypervisor-53.1'.
+      # Fixed version is not yet in nixpkgs as of 12/21/26
+      systemd.services.virtchd.path = lib.mkForce [ ];
     };
 }
