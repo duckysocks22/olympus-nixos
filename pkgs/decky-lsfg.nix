@@ -36,6 +36,10 @@ _: {
           hash = "sha256-ohh5Jt+1PhgT+nhtbhKh0HhjiqJxUwYTibdVgG6XM48=";
         };
 
+        passthru.updateScript = pkgs.nix-update-script {
+          extraArgs = [ "--flake" ];
+        };
+
         nativeBuildInputs = [
           unzip
           patchelf

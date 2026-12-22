@@ -14,7 +14,7 @@ _: {
       programs.yamlfmt.enable = true;
       programs.yamlfmt.includes = [
         ".forgejo/workflows/flake-update.yaml"
-        ""
+        ".forgejo/workflows/package-update.yaml"
       ];
       settings.formatter.shellcheck.includes = [ ".githooks/*" ];
       settings.on-unmatched = "warn";
@@ -33,6 +33,7 @@ _: {
         "secrets/*"
         "secrets/**"
         ".sops.yaml"
+        "README.md"
       ];
     };
   };

@@ -26,6 +26,10 @@
 
           cargoHash = "sha256-LO690k1AESP7DfGyxWebop9WTSmqhQvvCmyyquqIc3s=";
 
+          passthru.updateScript = pkgs.nix-update-script {
+            extraArgs = [ "--flake" ];
+          };
+
           nativeBuildInputs = with pkgs; [
             cargo-tauri.hook
             pkg-config
@@ -81,6 +85,11 @@
           };
 
           vendorHash = "sha256-QDr4K2yoTV1yVWOT2EiajQHIdldSJRBzSuJaVU1ndBI=";
+
+          passthru.updateScript = pkgs.nix-update-script {
+            extraArgs = [ "--flake" ];
+          };
+
           ldflags = [
             "-s"
             "-w"

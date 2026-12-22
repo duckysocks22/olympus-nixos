@@ -25,6 +25,10 @@
             hash = "sha256-uDn2M7WuTOplNG5RoNidXCz26T4/wfRt510+MIFihpE=";
           };
 
+          passthru.updateScript = unstable.nix-update-script {
+            extraArgs = [ "--flake" ];
+          };
+
           nativeBuildInputs = [ unstable.patchelf ];
 
           dontUnpack = true;

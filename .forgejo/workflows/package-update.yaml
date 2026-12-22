@@ -1,0 +1,98 @@
+name: package-update
+on:
+  schedule:
+    - cron: '0 6 * * 6'
+  workflow_dispatch:
+jobs:
+  update:
+    runs-on: nix
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          set -euo pipefail
+
+          export NIX_PATH="nixpkgs=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixpkgs.outPath')"
+
+          NU="$(nix build --no-link --print-out-paths nixpkgs#nix-update)/bin/nix-update"
+
+          attrs=$(
+            nix eval --raw .#packages.x86_64-linux --apply '
+              ps: builtins.concatStringsSep "\n" (
+                builtins.filter (n:
+                  n != "redis-libc-malloc"
+                  && (ps.${n}.passthru.updateScript or null) != null
+                ) (builtins.attrNames ps)
+              )
+            '
+          )
+
+          git config user.name "forgejo-actions"
+          git config user.email "actions@olympus.moe"
+
+          failed=()
+          while IFS= read -r attr; do
+            [ -n "$attr" ] || continue
+            echo "=== ${attr} ==="
+
+            git checkout -q main
+            git reset --hard -q main
+            git clean -fdq
+
+            old_version=$(nix eval --raw ".#packages.x86_64-linux.${attr}.version" 2>/dev/null || true)
+
+            if ! "$NU" --flake "$attr" --use-update-script; then
+              echo "FAILED update: ${attr}" >&2
+              failed+=("$attr")
+              continue
+            fi
+
+            if git diff --quiet; then
+              echo "No update for ${attr}"
+              continue
+            fi
+
+            new_version=$(nix eval --raw ".#packages.x86_64-linux.${attr}.version" 2>/dev/null || true)
+            if [ -n "$old_version" ] && [ -n "$new_version" ] && [ "$old_version" != "$new_version" ]; then
+              title="chore(pkgs): update ${attr} ${old_version} -> ${new_version}"
+            else
+              title="chore(pkgs): update ${attr}"
+            fi
+
+            branch="ci/package-update-${attr}"
+            git checkout -q -b "$branch"
+            git add -u
+            git commit -m "$title"
+            git push --force origin "$branch"
+
+            if ! code=$(
+              curl -sS -o /tmp/package-update-pr.json -w '%{http_code}' \
+                -X POST \
+                -H "Authorization: token ${{ secrets.GITEA_TOKEN }}" \
+                -H 'Content-Type: application/json' \
+                -d "{\"head\":\"${branch}\",\"base\":\"main\",\"title\":\"${title}\"}" \
+                https://dawn.wine/api/v1/repos/foxtrottt/olympus-nixos/pulls
+            ); then
+              echo "FAILED to open PR for ${attr}" >&2
+              failed+=("$attr")
+              git checkout -q main
+              continue
+            fi
+
+            case "$code" in
+              201) echo "Opened PR for ${attr}" ;;
+              409) echo "PR for ${attr} is already open" ;;
+              *)
+                echo "Opening PR for ${attr} failed with HTTP ${code}"
+                cat /tmp/package-update-pr.json
+                failed+=("$attr")
+                ;;
+            esac
+
+            git checkout -q main
+          done <<< "$attrs"
+
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "Failed packages: ${failed[*]}" >&2
+            exit 1
+          fi

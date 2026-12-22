@@ -24,6 +24,10 @@
 
           cargoHash = "sha256-SlwIGNNUS64efRBAf3xrg7If6mn/ZGgeeBaNwut30Q4=";
 
+          passthru.updateScript = pkgs.nix-update-script {
+            extraArgs = [ "--flake" ];
+          };
+
           meta = {
             description = "A hackable cli/tui launcher built for keyboard-centric wm users, featuring vi & emacs keybinds, ansi decoration, etc";
             homepage = "https://github.com/kuokuo123/otter-launcher";

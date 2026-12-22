@@ -1,2 +1,2 @@
 attribute = "ci"
-build_branches = ["ci/flake-update"]
+build_branches = ["ci/flake-update", "ci/package-update-*"]
