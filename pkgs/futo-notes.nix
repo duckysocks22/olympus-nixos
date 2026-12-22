@@ -90,15 +90,15 @@
         in
         pkgs.buildGo127Module (finalAttrs: {
           pname = "futo-notes-server";
-          version = "0.7.1";
+          version = "0.8.1";
           src = pkgs.fetchFromGitHub {
             owner = "futo-org";
             repo = "futo-notes-server";
             tag = "v${finalAttrs.version}";
-            hash = "sha256-RtJjqrr1Vi7GluaRvHldKPBHn19nmikRwkrlRmMb5e0=";
+            hash = "sha256-lQNbJPFXF9a6hs2ngLDFCvuY/NiLCy5oMfKf9Hu98xA=";
           };
 
-          vendorHash = "sha256-QDr4K2yoTV1yVWOT2EiajQHIdldSJRBzSuJaVU1ndBI=";
+          vendorHash = "sha256-xIQ9MLzlxQ5CeLoUfAK79clh0VO4sIx/BQGH3pHybvc=";
 
           passthru.updateScript = pkgs.nix-update-script {
             extraArgs = [ "--flake" ];
