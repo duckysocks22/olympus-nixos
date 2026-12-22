@@ -13,6 +13,15 @@
             inherit system;
             config.allowUnfreePredicate = p: lib.getName p == "futo-notes";
           };
+
+          rustupShim = pkgs.writeShellScriptBin "rustup" ''
+            if [ "$1" = target ] && [ "$2" = list ] && [ "$3" = --installed ]; then
+              echo wasm32-unknown-unknown
+              exit 0
+            fi
+            echo "unexpected rustup call: $*" >&2
+            exit 1
+          '';
         in
         pkgs.rustPlatform.buildRustPackage (finalAttrs: {
           pname = "futo-notes";
@@ -33,11 +42,16 @@
           nativeBuildInputs = with pkgs; [
             cargo-tauri.hook
             pkg-config
-            nodejs
+            nodejs_22
             pnpm_10
             pnpmConfigHook
             wrapGAppsHook3
+            wasm-bindgen-cli
+            rustupShim
+            lld
           ];
+
+          env.WASM_BINDGEN = "${pkgs.wasm-bindgen-cli}/bin/wasm-bindgen";
 
           buildInputs = with pkgs; [
             gtk3
