@@ -16,15 +16,15 @@
         in
         pkgs.rustPlatform.buildRustPackage (finalAttrs: {
           pname = "futo-notes";
-          version = "1.9.2";
+          version = "2.0.8-1";
           src = pkgs.fetchFromGitHub {
             owner = "futo-org";
             repo = "futo-notes";
             tag = "v${finalAttrs.version}";
-            hash = "sha256-2+3pOefK0BWVunI8QSI1M/3V9161tEjJ+xGXXytE0ko=";
+            hash = "sha256-TbVOPuQt4+pedhXzBIWDwQgR5IWUvOT9qVd5D4towZo=";
           };
 
-          cargoHash = "sha256-LO690k1AESP7DfGyxWebop9WTSmqhQvvCmyyquqIc3s=";
+          cargoHash = "sha256-c5WAO468QaRhwRqRFCbY5OMkOdMk5FaNy3AHUm+P4K8=";
 
           passthru.updateScript = pkgs.nix-update-script {
             extraArgs = [ "--flake" ];
@@ -51,7 +51,7 @@
             inherit (finalAttrs) pname version src;
             pnpm = pkgs.pnpm_10;
             fetcherVersion = 3;
-            hash = "sha256-+YlrI/rfYah+PZLDU0KRvHZTwZ8o/76WiK6ZD9NqcB8=";
+            hash = "sha256-MCsW+TL6dg0xC8GRkQK9+I4+dkfX+Lh0frGJNcWejMc=";
           };
 
           buildAndTestSubdir = "apps/tauri";
