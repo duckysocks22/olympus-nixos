@@ -51,7 +51,7 @@ _: {
             "Tools" = [
               {
                 "ActualBudget" = {
-                  description = "Self-Hosted budgeting service. | Requires mTLS";
+                  description = "Self-Hosted budgeting service. | Requires SSO Access";
                   icon = "actual-budget.png";
                   href = "https://budget.olympus.moe";
                   ping = "http://localhost:5006";
@@ -82,7 +82,7 @@ _: {
 
               {
                 "Immich" = {
-                  description = "Self-Hosted Image Service | Requires mTLS";
+                  description = "Self-Hosted Image Service | Requires SSO Access";
                   icon = "immich.png";
                   href = "https://immich.olympus.moe";
                   ping = "http://localhost:2283";
@@ -118,7 +118,7 @@ _: {
                   ping = "http://localhost:854";
                   widget = {
                     type = "adguard";
-                    url = "http://localhost:3003";
+                    url = "https://localhost:3003";
                     username = "foxtrot";
                     password = "$ADGUARD_PASS";
                   };
@@ -129,6 +129,8 @@ _: {
                 "Olympus CI" = {
                   description = "Self Hosted NixOS Garnix instance";
                   icon = "nixos.png";
+                  href = "https://nixbot.olympus.moe";
+                  siteMonitor = "http://localhost:8010";
                 };
               }
 
@@ -191,18 +193,18 @@ _: {
                   icon = "minecraft.png";
                   widget = {
                     type = "minecraft";
-                    url = "udp://localhost:25865";
+                    url = "udp://localhost:25866";
                   };
                 };
               }
 
               {
-                "NTNH | Minecraft" = {
-                  description = "statech.puppygirls.net";
-                  icon = "https://avatars.githubusercontent.com/u/209024689?s=200&v=4";
+                "Star Technology | Minecraft" = {
+                  description = "star.puppygirls.net";
+                  icon = "https://media.forgecdn.net/avatars/thumbnails/1528/463/64/64/638992654541391725.png";
                   widget = {
                     type = "minecraft";
-                    url = "udp://localhost:25665";
+                    url = "udp://localhost:25766";
                   };
                 };
               }
@@ -213,7 +215,7 @@ _: {
             "Admin Tools" = [
               {
                 "qBittorrent" = {
-                  description = "qBittorrent Instance | Requires mTLS";
+                  description = "qBittorrent Instance | Requires SSO Access";
                   icon = "qbittorrent.png";
                   href = "https://qbit.olympus.moe";
                   ping = "http://localhost:8080";
@@ -222,7 +224,7 @@ _: {
 
               {
                 "Home Assistant" = {
-                  description = "Home Assistant | Requires mTLS";
+                  description = "Home Assistant | Requires SSO Access";
                   icon = "home-assistant.png";
                   href = "https://home.olympus.moe";
                   ping = "http://localhost:8123";
@@ -231,7 +233,7 @@ _: {
 
               {
                 "Copyparty" = {
-                  description = "Copyparty Instance | Requires mTLS";
+                  description = "Copyparty Instance | Requires mTLS cert";
                   icon = "copyparty.png";
                   href = "https://copy.olympus.moe";
                   ping = "http://localhost:3120";
