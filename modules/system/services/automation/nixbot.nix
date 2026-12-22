@@ -3,8 +3,37 @@ _: {
     {
       inputs,
       config,
+      pkgs,
+      lib,
       ...
     }:
+    let
+      # nix 2.35 links mimalloc into the nix CLI and nix-eval-jobs; together
+      # with the system graphene-hardened-malloc preload it aborts on free.
+      pkgs-no-mimalloc = pkgs.extend (
+        _final: prev: {
+          nixVersions =
+            prev.nixVersions
+            // lib.optionalAttrs (prev.nixVersions ? nixComponents_2_35) {
+              nixComponents_2_35 = prev.nixVersions.nixComponents_2_35.overrideScope (
+                _final: _prev: { withMimalloc = false; }
+              );
+            };
+        }
+      );
+      nix-eval-jobs =
+        (pkgs-no-mimalloc.callPackage "${inputs.nixbot}/packages/nix-eval-jobs.nix" { }).overrideAttrs
+          (prevAttrs: {
+            buildInputs = builtins.filter (p: (p.pname or "") != "mimalloc") (prevAttrs.buildInputs or [ ]);
+            postPatch = (prevAttrs.postPatch or "") + ''
+              substituteInPlace meson.build \
+                --replace-fail "dependency('mimalloc', required: true)" "dependency('mimalloc', required: false)"
+              substituteInPlace src/meson.build \
+                --replace-fail "dependencies: [mimalloc_dep, nix_eval_jobs_dep]," "dependencies: [nix_eval_jobs_dep],"
+            '';
+          });
+      linksMimalloc = p: builtins.any (d: (d.pname or "") == "mimalloc") (p.buildInputs or [ ]);
+    in
     {
       imports = [ inputs.nixbot.nixosModules.nixbot ];
 
@@ -51,7 +80,18 @@ _: {
         buildSystems = [ "x86_64-linux" ];
         evalWorkerCount = 2;
         evalMaxMemorySize = 4096;
+
+        packages.nix-eval-jobs = nix-eval-jobs;
       };
+
+      assertions = [
+        {
+          assertion =
+            config.environment.memoryAllocator.provider == "libc"
+            || !(linksMimalloc nix-eval-jobs || linksMimalloc nix-eval-jobs.nix);
+          message = "nix-eval-jobs/nix must not link mimalloc while a system memory allocator is preloaded";
+        }
+      ];
 
       sops.secrets = {
         "nixbot/forgejo/dawn-wine/token" = {
