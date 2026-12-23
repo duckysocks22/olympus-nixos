@@ -24,6 +24,7 @@
         inputs.self.nixosModules.ntnh
         inputs.self.nixosModules.star-technology
         inputs.self.nixosModules.monifactory
+        inputs.self.nixosModules.create-above-beyond
       ];
 
       options = {

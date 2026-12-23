@@ -199,6 +199,17 @@ _: {
               }
 
               {
+                "Create Above and Beyond | Minecraft" = {
+                  description = "beyond.puppygirls.net";
+                  icon = "https://media.forgecdn.net/avatars/thumbnails/450/731/64/64/637712078711696255.png";
+                  widget = {
+                    type = "minecraft";
+                    url = "udp://localhost:26066";
+                  };
+                };
+              }
+
+              {
                 "Star Technology | Minecraft" = {
                   description = "star.puppygirls.net";
                   icon = "https://media.forgecdn.net/avatars/thumbnails/1528/463/64/64/638992654541391725.png";

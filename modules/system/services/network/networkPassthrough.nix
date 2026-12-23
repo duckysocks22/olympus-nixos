@@ -12,6 +12,7 @@ _: {
         25765 # Star Technology
         25865 # Vanilla Forever World
         25965 # Monifactory
+        26065 # Create: Above and Beyond
       ];
     in
     {
