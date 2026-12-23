@@ -107,6 +107,7 @@ _: {
                 ".cache/mesa_shader_cache_db"
                 ".cache/radv_builtin_shaders"
                 ".config/sops"
+                ".config/syncthingtray"
                 ".config/dms"
                 ".config/Signal"
                 ".config/discord"
@@ -148,7 +149,6 @@ _: {
               ];
               files = [
                 ".histfile"
-                ".config/syncthingtray.ini"
               ];
             };
             root = {
@@ -183,6 +183,7 @@ _: {
                 ".cache/winetricks"
                 ".config/Lunatask"
                 ".config/sops"
+                ".config/syncthingtray"
                 ".config/attic"
                 ".config/git"
                 ".config/heroic"

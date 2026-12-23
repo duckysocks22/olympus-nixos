@@ -8,13 +8,6 @@ _: {
       ...
     }:
     let
-      address = {
-        "circe-nixos" = "192.168.10.2";
-        "dionysus-nixos" = "192.168.10.3";
-        "ariadne-nixos" = "192.168.10.4";
-        "athena-nixos" = "192.168.10.1";
-      };
-
       ffxivIgnorePatterns = [
         "ffxivConfig/FFXIV.cfg"
         "ffxivConfig/FFXIV.cfg.old"
@@ -137,7 +130,7 @@ _: {
           };
         };
 
-        guiAddress = "${address.${osConfig.networking.hostName}}:8384";
+        guiAddress = "0.0.0.0:8384";
 
         guiCredentials = {
           username = "foxtrot";
@@ -167,7 +160,7 @@ _: {
         };
 
         Service = {
-          ExecStart = "${pkgs.syncthingtray-minimal}/bin/syncthingtray -g --wait --single-instance";
+          ExecStart = "${pkgs.syncthingtray-minimal}/bin/syncthingtray -g --wait --single-instance --config-dir-path=${config.home.homeDirectory}/.config/syncthingtray";
           Environment = [ "QT_QPA_PLATFORM=wayland QT_QPA_PLATFORMTHEME=qt6ct icon_theme=Papirus-Dark" ];
           Restart = "on-failure";
           RestartSec = 5;
