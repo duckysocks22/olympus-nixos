@@ -54,6 +54,13 @@
         };
       };
 
+      programs.steam.extraCompatPackages = with pkgs; [
+        proton-ge-bin
+        dwproton-bin
+        proton-em
+        xlm
+      ];
+
       systemd.services.steam-cef-debug = lib.mkIf config.jovian.decky-loader.enable {
         description = "Create Steam CEF debugging file";
         serviceConfig = {
