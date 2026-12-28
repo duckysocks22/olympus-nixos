@@ -58,7 +58,7 @@
           Type=Application
           Name=Nexus Launcher
           Comment=Xbox-inspired Microsoft Store game launcher
-          Exec=$out/bin/xodus-nexus
+          Exec=$out/bin/${pname}
           Icon=xodus-nexus
           Categories=Game;
           Terminal=false
