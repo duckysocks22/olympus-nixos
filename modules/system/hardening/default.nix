@@ -11,6 +11,14 @@ _: {
         "ax25"
         "netrom"
         "rose"
+        "dccp"
+        "sctp"
+        "rds"
+        "tipc"
+        "n_hdlc"
+        "can"
+        "bluetooth"
+        "firewire-core"
 
         "adfs"
         "affs"
@@ -42,11 +50,16 @@ _: {
 
         "page_alloc.shuffle=1"
 
+        "init_on_alloc=1"
+
+        "init_on_free=1"
+
         "debugfs=off"
       ];
 
       boot.kernel.sysctl = {
         "kernel.kptr_restrict" = "2";
+        "kernel.perf_event_paranoid" = "3";
         "net.core.bpf_jit_enable" = true;
         "kernel.io_uring_disabled" = 2;
         "net.ipv4.conf.all.log_martians" = true;

@@ -1,6 +1,7 @@
 _: {
   flake.nixosModules.govee2mqtt =
     {
+      config,
       lib,
       ...
     }:
@@ -10,6 +11,9 @@ _: {
       # Containers
       virtualisation.oci-containers.containers."govee2mqtt" = {
         image = "ghcr.io/wez/govee2mqtt:latest";
+        environmentFiles = [
+          config.sops.templates."govee2mqtt.env".path
+        ];
         environment = {
           #"GOVEE_API_KEY" = "cum";
           #"GOVEE_EMAIL" = "urmom";

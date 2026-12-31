@@ -8,7 +8,7 @@ _: {
       services.audiobookshelf = {
         enable = true;
         package = pkgs-unstable.audiobookshelf;
-        openFirewall = true;
+        openFirewall = false;
         user = "server";
         host = "0.0.0.0";
       };

@@ -53,7 +53,6 @@ _: {
             backend-port = 25966;
           };
 
-          networking.firewall.allowedTCPPorts = [ 25965 ];
         })
       ];
     };

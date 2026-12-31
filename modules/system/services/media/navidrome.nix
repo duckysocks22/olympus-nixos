@@ -8,7 +8,7 @@ _: {
     {
       services.navidrome = {
         enable = true;
-        openFirewall = true;
+        openFirewall = false;
         environmentFile = "${config.sops.secrets."navidrome/environment".path}";
 
         settings = {

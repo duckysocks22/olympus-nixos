@@ -116,7 +116,7 @@ _: {
             args = lib.strings.concatStringsSep " " [
               "--listen-address :33080"
               "--exposed-address rel://netbird.olympus.moe:33093"
-              "--health-listen-address :9000"
+              "--health-listen-address 127.0.0.1:9000"
               "--log-level info"
             ];
           in
@@ -168,7 +168,6 @@ _: {
       };
 
       networking.firewall = {
-        allowedTCPPorts = [ 33080 ];
         allowedUDPPorts = [
           3478
         ];

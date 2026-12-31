@@ -8,14 +8,14 @@ _: {
       services = {
         samba = {
           enable = true;
-          openFirewall = true;
+          openFirewall = false;
           settings = {
             global = {
               "workgroup" = "WORKGROUP";
               "server string" = "nyxsmb";
               "netbios name" = "nyxsmb";
               "security" = "user";
-              "hosts allow" = "172.17.0.0/16 192.168.10.0/24";
+              "hosts allow" = "172.17.0.0/16";
               "hosts deny" = "0.0.0.0/0";
               "guest account" = "share";
               "map to guest" = "bad user";
@@ -27,7 +27,8 @@ _: {
               "path" = "/media/hdd1/shares/shared";
               "browseable" = "yes";
               "read only" = "no";
-              "guest ok" = "yes";
+              "guest ok" = "no";
+              "valid users" = "socks serena zia";
               "create mask" = "0664";
               "directory mask" = "0775";
               "force create mode" = "0664";
@@ -49,7 +50,7 @@ _: {
 
         samba-wsdd = {
           enable = true;
-          openFirewall = true;
+          openFirewall = false;
         };
       };
 

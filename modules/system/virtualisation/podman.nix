@@ -14,7 +14,6 @@
 
     users.groups.podman.members = [
       "foxtrot"
-      "server"
     ];
   };
 }

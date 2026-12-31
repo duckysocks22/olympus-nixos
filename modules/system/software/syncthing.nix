@@ -12,7 +12,7 @@ _: {
       services.syncthing = {
         enable = true;
         overrideFolders = true;
-        openDefaultPorts = true;
+        openDefaultPorts = false;
 
         cert = config.sops.secrets."syncthing/${config.networking.hostName}/cert".path;
         key = config.sops.secrets."syncthing/${config.networking.hostName}/key".path;

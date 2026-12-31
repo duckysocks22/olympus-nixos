@@ -28,7 +28,7 @@ _: {
         group = "copyparty";
 
         settings = {
-          i = "0.0.0.0";
+          i = "127.0.0.1";
 
           p = [
             3210
@@ -58,8 +58,6 @@ _: {
             path = "/media/hdd1/copyparty";
 
             access = {
-              r = "*";
-
               rwd = [ "socks" ];
             };
 
@@ -124,7 +122,7 @@ _: {
               d2t = true;
               nohash = ".iso$";
               dots = true;
-              dostsrch = true;
+              dotssrch = true;
             };
           };
         };

@@ -20,7 +20,5 @@ _: {
           createLocally = true;
         };
       };
-
-      networking.firewall.allowedTCPPorts = [ config.services.atuin.port ];
     };
 }

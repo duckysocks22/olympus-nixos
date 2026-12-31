@@ -22,32 +22,70 @@ _: {
         "nyx-nixos" = false;
         "aether-nixos" = true;
       };
-      nyxPorts = {
-        allowedTCPPorts = [
-          1147
-          2283
-          3210
-          3211
-          5006
-          631
-          8020
-          8080
-          8082
-          8123
-          8384
-          853
-          854
-          42702
-          7989
-          8085
-          3003
-          3005
-        ];
-        allowedUDPPorts = [
-          631
-          853
-          25665
-        ];
+      nyxInterfaces = {
+        "enp34s0" = {
+          allowedTCPPorts = [
+            80
+            443
+            139
+            445
+            631
+            853
+            854
+            1823
+            1824
+            3003
+            3005
+            5006
+            7989
+            8123
+            8384
+            5357
+            22000
+            25665
+            25765
+            25865
+            25965
+            26065
+          ];
+          allowedUDPPorts = [
+            137
+            138
+            631
+            853
+            3702
+            21027
+            22000
+          ];
+        };
+        "nb-wt0" = {
+          allowedTCPPorts = [
+            853
+            1823
+            1824
+            8123
+            8384
+            22000
+          ];
+          allowedUDPPorts = [
+            853
+            21027
+            22000
+          ];
+        };
+        "wg-relay" = {
+          allowedTCPPorts = [
+            80
+            443
+            33080
+            25665
+            25765
+            25865
+            25965
+            26065
+          ];
+          allowedUDPPorts = [ ];
+        };
       };
     in
     {
@@ -79,16 +117,11 @@ _: {
         allowedTCPPorts = [
           22
           53
-          8384
         ];
         allowedUDPPorts = [ 53 ];
       }
       // lib.optionalAttrs (config.networking.hostName == "nyx-nixos") {
-        interfaces = {
-          "enp34s0" = nyxPorts;
-          "nb-wt0" = nyxPorts;
-          "wg-relay" = nyxPorts;
-        };
+        interfaces = nyxInterfaces;
       };
 
       services.fail2ban = {

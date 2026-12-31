@@ -24,7 +24,7 @@ _: {
       services.jellyfin = {
         enable = true;
         package = pkgs-unstable.jellyfin;
-        openFirewall = true;
+        openFirewall = false;
         dataDir = "/media/hdd1/media/jellyfin/media";
         configDir = "/media/hdd1/media/jellyfin/config";
         cacheDir = "/media/hdd1/media/jellyfin/cache";
@@ -147,11 +147,5 @@ _: {
         prowlarr = { };
       };
 
-      networking.firewall.allowedTCPPorts = [
-        5055
-        5056
-        5057
-        5058
-      ];
     };
 }

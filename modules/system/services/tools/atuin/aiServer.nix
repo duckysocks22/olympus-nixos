@@ -35,10 +35,8 @@ _: {
         volumes = [ "${configToml}:/etc/atuin-ai/config.toml:ro" ];
         log-driver = "journald";
         extraOptions = [
-          "--network=host"
+          "--publish=1824:1824"
         ];
       };
-
-      networking.firewall.allowedTCPPorts = [ 1824 ];
     };
 }

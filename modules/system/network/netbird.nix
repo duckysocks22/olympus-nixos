@@ -25,6 +25,7 @@ _: {
             Scheme = "https";
             Host = "netbird.olympus.moe:443";
           };
+          config.DisableFirewall = true;
 
           login = {
             enable = true;
@@ -35,9 +36,13 @@ _: {
           port = 51821;
           ui.enable = true;
           openFirewall = true;
-          openInternalFirewall = true;
+          openInternalFirewall = false;
         };
       };
+
+      systemd.services.netbird-wt0.restartTriggers = [
+        config.environment.etc."netbird-wt0/config.d/50-nixos.json".text
+      ];
 
       users.users.${hostUsers.${config.networking.hostName}}.extraGroups = [ "netbird-wt0" ];
 

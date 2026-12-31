@@ -199,6 +199,15 @@ _: {
           import bunny
         '';
 
+        virtualHosts."https://qbit.olympus.moe".extraConfig = ''
+          import auth
+          reverse_proxy 127.0.0.1:8080 {
+            header_up X-Real-IP {remote_host}
+          }
+
+          import bunny
+        '';
+
         virtualHosts."https://rss.olympus.moe".extraConfig = ''
           import auth
           reverse_proxy 127.0.0.1:8082
@@ -222,7 +231,7 @@ _: {
             path /phonebackup/*
           }
 
-          reverse_proxy @mkcol_phonebackup 192.168.10.253:3210 {
+          reverse_proxy @mkcol_phonebackup 127.0.0.1:3210 {
             header_up X-Forwarded-For {remote_host}
             @exists status 405
             handle_response @exists {
@@ -369,11 +378,6 @@ _: {
           '';
         */
       };
-
-      networking.firewall.allowedTCPPorts = [
-        80
-        443
-      ];
 
       services.nginx.enable = lib.mkForce false;
     };

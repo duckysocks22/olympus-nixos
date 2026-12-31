@@ -5,10 +5,12 @@ _: {
       ...
     }:
     {
+      systemd.services.homepage-dashboard.environment.HOSTNAME = "127.0.0.1";
+
       services.homepage-dashboard = {
         enable = true;
         listenPort = 8085;
-        allowedHosts = "dash.olympus.moe,192.168.10.253:8085,localhost:8085,127.0.0.1:8085";
+        allowedHosts = "dash.olympus.moe,localhost:8085,127.0.0.1:8085";
 
         environmentFiles = [
           "${config.sops.secrets."homepage/secrets".path}"

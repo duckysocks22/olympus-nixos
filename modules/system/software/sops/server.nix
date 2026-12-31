@@ -167,6 +167,17 @@ _: {
         group = config.users.users.server.group;
       };
 
+      sops.secrets."mqtt/homeassistant" = { };
+      sops.secrets."mqtt/govee" = { };
+
+      sops.templates."govee2mqtt.env" = {
+        content = ''
+          GOVEE_MQTT_USER=govee
+          GOVEE_MQTT_PASSWORD=${config.sops.placeholder."mqtt/govee"}
+        '';
+        restartUnits = [ "podman-govee2mqtt.service" ];
+      };
+
       sops.secrets."syncthing/pass" = {
         owner = "syncthing";
         sopsFile = common;
