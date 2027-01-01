@@ -89,6 +89,22 @@ _: {
         wants = [ "dnscrypt-proxy.service" ];
       };
 
+      systemd.services.dnscrypt-netbird-forward-init = {
+        description = "Seed dnscrypt netbird forwarding rules file";
+        before = [ "dnscrypt-proxy.service" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig.Type = "oneshot";
+        script = ''
+          mkdir -p "$(dirname ${netbirdForwardRules})"
+          [ -e ${netbirdForwardRules} ] || : > ${netbirdForwardRules}
+        '';
+      };
+
+      systemd.services.dnscrypt-proxy = {
+        after = [ "dnscrypt-netbird-forward-init.service" ];
+        wants = [ "dnscrypt-netbird-forward-init.service" ];
+      };
+
       networking = {
         nameservers = [
           "127.0.0.1"

@@ -34,14 +34,16 @@ _: {
         mode="$1"
         nm=${config.networking.networkmanager.package}/bin/nmcli
         if [ "$mode" = resume ]; then
-          "$nm" networking off || true
+          "$nm" radio wifi off || true
           systemctl try-restart iwd.service || true
           for i in $(seq 1 10); do
             [ "$(systemctl is-active iwd.service)" = active ] && break
             sleep 1
           done
+          "$nm" radio wifi on || true
+        else
+          "$nm" networking on || true
         fi
-        "$nm" networking on || true
         forced=0
         for i in $(seq 1 30); do
           if "$nm" -t -f DEVICE,TYPE,STATE device status 2>/dev/null | \
