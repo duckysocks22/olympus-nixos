@@ -18,7 +18,7 @@ _: {
               govee = {
                 passwordFile = config.sops.secrets."mqtt/govee".path;
                 acl = [
-                  "readwrite govee2mqtt/#"
+                  "readwrite gv2mqtt/#"
                   "readwrite homeassistant/#"
                 ];
               };
