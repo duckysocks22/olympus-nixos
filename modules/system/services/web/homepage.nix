@@ -77,7 +77,7 @@ _: {
                 "Seerr" = {
                   description = "Movie and TV-Show request service.";
                   icon = "jellyfin.png";
-                  href = "https://seerr.puppygirls.net";
+                  href = "https://seerr.olympus.moe";
                   siteMonitor = "http://localhost:5055";
                 };
               }
@@ -257,7 +257,7 @@ _: {
                 "Radarr" = {
                   description = "Movie Fetching Service";
                   icon = "radarr.png";
-                  href = "https://radarr.puppygirls.net";
+                  href = "https://radarr.olympus.moe";
                   siteMonitor = "http://localhost:5056";
                 };
               }
@@ -266,7 +266,7 @@ _: {
                 "Sonarr" = {
                   description = "Show Fetching Service";
                   icon = "sonarr.png";
-                  href = "https://sonarr.puppygirls.net";
+                  href = "https://sonarr.olympus.moe";
                   siteMonitor = "http://localhost:5057";
                 };
               }
@@ -275,7 +275,7 @@ _: {
                 "Prowlarr" = {
                   description = "Index Provider Service";
                   icon = "prowlarr.png";
-                  href = "https://prowlarr.puppygirls.net";
+                  href = "https://prowlarr.olympus.moe";
                   siteMonitor = "http://localhost:5058";
                 };
               }

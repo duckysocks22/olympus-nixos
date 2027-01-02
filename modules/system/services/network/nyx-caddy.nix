@@ -108,54 +108,25 @@ _: {
         '';
 
         virtualHosts."https://seerr.puppygirls.net".extraConfig = ''
-          import auth
-          import arrcors
-
-          reverse_proxy 127.0.0.1:5055 {
-            header_up X-Real-IP {remote_host}
-          }
+          redir https://seerr.olympus.moe{uri} permanent
 
           import bunny
         '';
 
         virtualHosts."https://radarr.puppygirls.net".extraConfig = ''
-          import auth
-          import arrcors
-
-          reverse_proxy 127.0.0.1:5056 {
-            header_up X-Real-IP {remote_host}
-            transport http {
-              versions 1.1
-            }
-          }
+          redir https://radarr.olympus.moe{uri} permanent
 
           import bunny
         '';
 
         virtualHosts."https://sonarr.puppygirls.net".extraConfig = ''
-          import auth
-          import arrcors
-
-          reverse_proxy 127.0.0.1:5057 {
-            header_up X-Real-IP {remote_host}
-            transport http {
-              versions 1.1
-            }
-          }
+          redir https://sonarr.olympus.moe{uri} permanent
 
           import bunny
         '';
 
         virtualHosts."https://prowlarr.puppygirls.net".extraConfig = ''
-          import auth
-          import arrcors
-
-          reverse_proxy 127.0.0.1:5058 {
-            header_up X-Real-IP {remote_host}
-            transport http {
-              versions 1.1
-            }
-          }
+          redir https://prowlarr.olympus.moe{uri} permanent
 
           import bunny
         '';
@@ -173,8 +144,7 @@ _: {
         '';
 
         virtualHosts."https://ofsm.puppygirls.net".extraConfig = ''
-          import auth
-          reverse_proxy 127.0.0.1:42702
+          redir https://ofsm.olympus.moe{uri} permanent
 
           import bunny
         '';
@@ -195,6 +165,66 @@ _: {
 
         virtualHosts."https://auth.olympus.moe".extraConfig = ''
           reverse_proxy 127.0.0.1:1412
+
+          import bunny
+        '';
+
+        virtualHosts."https://seerr.olympus.moe".extraConfig = ''
+          import auth
+          import arrcors
+
+          reverse_proxy 127.0.0.1:5055 {
+            header_up X-Real-IP {remote_host}
+          }
+
+          import bunny
+        '';
+
+        virtualHosts."https://radarr.olympus.moe".extraConfig = ''
+          import auth
+          import arrcors
+
+          reverse_proxy 127.0.0.1:5056 {
+            header_up X-Real-IP {remote_host}
+            transport http {
+              versions 1.1
+            }
+          }
+
+          import bunny
+        '';
+
+        virtualHosts."https://sonarr.olympus.moe".extraConfig = ''
+          import auth
+          import arrcors
+
+          reverse_proxy 127.0.0.1:5057 {
+            header_up X-Real-IP {remote_host}
+            transport http {
+              versions 1.1
+            }
+          }
+
+          import bunny
+        '';
+
+        virtualHosts."https://prowlarr.olympus.moe".extraConfig = ''
+          import auth
+          import arrcors
+
+          reverse_proxy 127.0.0.1:5058 {
+            header_up X-Real-IP {remote_host}
+            transport http {
+              versions 1.1
+            }
+          }
+
+          import bunny
+        '';
+
+        virtualHosts."https://ofsm.olympus.moe".extraConfig = ''
+          import auth
+          reverse_proxy 127.0.0.1:42702
 
           import bunny
         '';

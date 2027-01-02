@@ -533,17 +533,17 @@ _: {
                     }
                     {
                       name = "seerr";
-                      url = "https://seerr.puppygirls.net";
+                      url = "https://seerr.olympus.moe";
                       keyword = "seerr";
                     }
                     {
                       name = "radarr";
-                      url = "https://radarr.puppygirls.net";
+                      url = "https://radarr.olympus.moe";
                       keyword = "radarr";
                     }
                     {
                       name = "sonarr";
-                      url = "https://sonarr.puppygirls.net";
+                      url = "https://sonarr.olympus.moe";
                       keyword = "sonarr";
                     }
                     {
