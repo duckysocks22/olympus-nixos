@@ -57,9 +57,9 @@ _: {
             for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
               mesh_ip=$($ip -j -4 addr show nb-wt0 2>/dev/null | $jq -r '[.[] | .addr_info[] | select(.family == "inet") | .local] | .[0] // empty')
               if [ -n "$mesh_ip" ]; then
-                echo "olympus.netbird $mesh_ip:5053" > ${netbirdForwardRules}
+                echo "olympus.netbird $mesh_ip:53" > ${netbirdForwardRules}
                 systemctl restart dnscrypt-proxy.service
-                echo "forwarding *.olympus.netbird $mesh_ip:5053"
+                echo "forwarding *.olympus.netbird $mesh_ip:53"
                 exit 0
               fi
               sleep 5

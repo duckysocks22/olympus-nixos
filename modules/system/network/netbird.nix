@@ -44,6 +44,12 @@ _: {
         config.environment.etc."netbird-wt0/config.d/50-nixos.json".text
       ];
 
+      # DisableFirewall removes the firewall manager, so netbird can no longer
+      # DNAT its fallback :5053 resolver onto :53; let it bind :53 directly.
+      systemd.services.netbird-wt0.serviceConfig.AmbientCapabilities = [
+        "CAP_NET_BIND_SERVICE"
+      ];
+
       users.users.${hostUsers.${config.networking.hostName}}.extraGroups = [ "netbird-wt0" ];
 
       sops.secrets."netbird/setupKey/${config.networking.hostName}" = {
